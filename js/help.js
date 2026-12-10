@@ -146,6 +146,7 @@ export function renderHelp() {
       <dt>Para table tennis</dt>
       <dd>Rules for wheelchair and standing Para players are in an optional pack. Switch it on in <a href="#more">More</a>.</dd>
     </dl>
+    <p class="feedback-line" data-feedback-line>Spotted a wrong answer, a typo or a rule that has changed? Have an idea? <a href="#feedback" data-feedback>Send feedback</a>. Your message, the page you were on and your browser type are sent; add your email only if you'd like a reply.</p>
     <p class="small">TT Umpire Study is a study aid. Before officiating, always check the current ITTF Handbook and follow your referee's briefing.</p>
   </section>
 

@@ -37,6 +37,19 @@ A "Support TT Umpire Study" link (Ko-fi) appears on Home, More, How to use, and 
 "support": { "platform": "Ko-fi", "url": "https://ko-fi.com/yourname" }
 ```
 
+## Feedback
+
+A **Send feedback** item (☰ menu, More, How to use) opens the shared feedback widget from
+https://kipergil.github.io/feedback/, which saves messages to a Directus `feedback` collection. Its floating button is turned
+off so it never covers the answer buttons. The items stay hidden until a Directus address is set in `data/manifest.json`:
+
+```json
+"feedback": { "endpoint": "https://YOUR-DIRECTUS-URL", "app": "TT Umpire Study" }
+```
+
+The Directus CORS settings must allow this site; the widget's README shows a `CORS_ORIGIN` that already covers every `*.vercel.app` address.
+Sending needs a connection; offline, the link says so.
+
 ## Run locally
 
 The app loads its cards with `fetch`, so it must be served over HTTP rather than opened as a file:
@@ -63,6 +76,7 @@ js/storage.js             progress in localStorage, export/import
 js/diagram.js             table diagrams for scenario cards
 js/figures.js             umpire signal drawings and reference figures
 js/ui.js                  shared rendering helpers
+js/feedback.js            loads the feedback widget
 data/manifest.json        decks, levels, topics, sources
 data/cards/*.json         cards: basic, intermediate, advanced, exam-style, para
 sw.js                     offline cache (service worker)

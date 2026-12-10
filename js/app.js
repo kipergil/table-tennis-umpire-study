@@ -2,6 +2,7 @@ import { schedule, previewLabel, isLearned, endOfDay, dayKey, formatWait, DAY } 
 import { loadProgress, saveProgress, normalise, exportJSON, defaultProgress } from './storage.js';
 import { setManifest, esc, fmt, shuffle, levelTag, levelName, topicName, cardTags, refsHTML, explain, diagramSVG,
   optionOrder, stepperHTML, wireStepper, optsClass, questionFigure, supportHTML, FORMAT_NAMES, LEVEL_ORDER } from './ui.js';
+import { initFeedback } from './feedback.js';
 import { answerText, checkNumber, isCorrect, expandCard } from './grading.js';
 import { initExam, renderExam, examKey, examActive, startTest, historyTable, MINUTES, PASS_MARKS } from './exam.js';
 import { initTrainer, renderTrainer } from './trainer.js';
@@ -113,7 +114,7 @@ function render() {
   // A finished session's summary belongs to the Study page; leaving Study clears it.
   if (r !== 'study') lastSummary = null;
   const tab = NAV_FOR[r] || r;
-  nav.querySelectorAll('a:not([data-jump-install]):not(.nav-kofi)').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${tab}` ? 'page' : 'false'));
+  nav.querySelectorAll('a:not([data-jump-install]):not(.nav-kofi):not([data-feedback])').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${tab}` ? 'page' : 'false'));
   // The ☰ button lights up while you're on one of its pages.
   burger.classList.toggle('active', ['help', 'umpire'].includes(r));
   closeBurger();
@@ -153,7 +154,7 @@ burgerPanel.addEventListener('click', (e) => {
   const a = e.target.closest('a');
   if (!a) return;
   if (a.hasAttribute('data-jump-install')) ctx.helpJump = 'install';
-  if (a.classList.contains('nav-kofi')) closeBurger();
+  if (a.classList.contains('nav-kofi') || a.hasAttribute('data-feedback')) closeBurger();
 });
 document.addEventListener('click', (e) => { if (!burgerPanel.hidden && !burgerPanel.contains(e.target) && e.target !== burger) closeBurger(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !burgerPanel.hidden) closeBurger(true); });
@@ -769,6 +770,7 @@ function renderMore() {
   </div>
   ${supportHTML('more')}
   <a class="panel tool" href="#umpire"><b>Become an umpire</b><span class="small">Umpire levels, which ones this app covers, the steps to qualify and links to Table Tennis England and the ITTF.</span></a>
+  <a class="panel tool" href="#feedback" data-feedback><b>Send feedback</b><span class="small">Found a wrong answer or a typo, have an idea, or want to say thanks? Messages go straight to the developer.</span></a>
   <a class="panel tool" href="#help"><b>How to use TT Umpire Study</b><span class="small">How studying works, the menu, question types and keyboard shortcuts.</span></a>
   <div class="panel">
     <h2 class="h">Sources</h2>
@@ -871,6 +873,7 @@ async function boot() {
     kofi.querySelector('b').textContent = `Support on ${manifest.support.platform || 'Ko-fi'} ↗`;
     kofi.hidden = false;
   }
+  initFeedback(manifest.feedback);
   initExam(ctx); initTrainer(ctx); initStats(ctx); initHelp(ctx); initUmpire(ctx);
   // When the browser offers one-tap install, redraw Today / How to use so the button appears.
   initInstall(() => { if (['home', 'help'].includes(route()) && !session) render(); });
