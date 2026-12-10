@@ -214,6 +214,7 @@ body.in-session .nav { display: none; }
 .nav-panel a span { font-size: .8rem; color: var(--muted); font-weight: 400; }
 .nav-panel a[aria-current="page"] { background: var(--chip); }
 html:not(.has-feedback) [data-feedback], html:not(.has-feedback) [data-feedback-line] { display: none !important; }
+body.in-session > [data-app-feedback] { display: none; }
 .feedback-line { margin: 10px 0 8px; }
 .nav-panel a.nav-kofi b { color: var(--support-ink); }
 .nav-panel a.nav-kofi { border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; margin-top: 4px; }

@@ -40,8 +40,8 @@ A "Support TT Umpire Study" link (Ko-fi) appears on Home, More, How to use, and 
 ## Feedback
 
 A **Send feedback** item (☰ menu, More, How to use) opens the shared feedback widget from
-https://kipergil.github.io/feedback/, which saves messages to a Directus `feedback` collection. Its floating button is turned
-off so it never covers the answer buttons. The items stay hidden until a Directus address is set in `data/manifest.json`:
+https://kipergil.github.io/feedback/, which saves messages to a Directus `feedback` collection. Its floating button (bottom right)
+hides during practice sessions and tests so it never covers the answer buttons. The items stay hidden until a Directus address is set in `data/manifest.json`:
 
 ```json
 "feedback": { "endpoint": "https://YOUR-DIRECTUS-URL", "app": "TT Umpire Study" }
