@@ -95,5 +95,9 @@
   "support": {
     "platform": "Ko-fi",
     "url": "https://ko-fi.com/kipergil"
+  },
+  "feedback": {
+    "endpoint": "",
+    "app": "TT Umpire Study"
   }
 }
