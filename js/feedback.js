@@ -1,6 +1,7 @@
 // Feedback: loads the shared feedback widget (https://kipergil.github.io/feedback/) once a Directus
 // address is set in data/manifest.json under "feedback". Any element with data-feedback opens it.
 // Until then, every "Send feedback" link stays hidden (see .has-feedback in styles.css).
+// The floating button hides during practice sessions and tests (body.in-session), so it never covers answers.
 
 const WIDGET = 'https://kipergil.github.io/feedback/feedback.js?v=1';
 
@@ -13,7 +14,7 @@ export function initFeedback(cfg) {
     endpoint: cfg.endpoint,
     app: cfg.app || 'TT Umpire Study',
     lang: 'en',
-    trigger: 'none', // no floating button: it would sit over the answer buttons on phones
+    offset: '20', // this app has no bottom menu, so the button can sit low
     intro: 'Spotted a wrong answer, have an idea, or want to say thanks? I read every message.'
   });
   if (cfg.privacy) s.dataset.privacy = cfg.privacy;
