@@ -97,7 +97,7 @@
     "url": "https://ko-fi.com/kipergil"
   },
   "feedback": {
-    "endpoint": "",
+    "endpoint": "https://directus-kips-u25134.vm.elestio.app",
     "app": "TT Umpire Study"
   }
 }
