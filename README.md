@@ -76,6 +76,7 @@ js/storage.js             progress in localStorage, export/import
 js/diagram.js             table diagrams for scenario cards
 js/figures.js             umpire signal drawings and reference figures
 js/ui.js                  shared rendering helpers
+js/feedback.js            loads the feedback widget
 data/manifest.json        decks, levels, topics, sources
 data/cards/*.json         cards: basic, intermediate, advanced, exam-style, para
 sw.js                     offline cache (service worker)
