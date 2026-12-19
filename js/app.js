@@ -445,24 +445,28 @@ function autoSecs() { return AUTO_STEPS.includes(P.settings.autoNext) ? P.settin
 function stopAuto() { clearTimeout(autoTimer); clearInterval(autoTick); autoTimer = autoTick = null; }
 function autoChipHTML() {
   const v = autoSecs();
-  return `<button class="auto-chip ${v ? 'on' : ''}" data-act="auto" aria-label="Auto-next: ${v ? `${v} seconds` : 'off'}. Tap to change." title="Go to the next question automatically">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6v3l2 1.5M6.5 1.8h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <span>${v ? `${v}s` : 'Auto'}</span></button>`;
+  const paused = session?.autoPaused && session.chosen !== null && v;
+  return `<button class="auto-chip ${v ? 'on' : ''} ${paused ? 'paused' : ''}" data-act="auto" aria-label="Auto-next: ${v ? `${v} seconds` : 'off'}${paused ? ', paused for this question' : ''}. Tap to change." title="Go to the next question automatically">
+    <span class="auto-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="auto-ring-bg" cx="12" cy="12" r="10.5"/><circle class="auto-ring" cx="12" cy="12" r="10.5" pathLength="100"/><path class="auto-hands" d="M12 7.5v5l3 2"/></svg></span>
+    <span class="auto-txt">${paused ? 'Paused' : v ? `Auto-next ${v}s` : 'Auto-next off'}</span></button>`;
 }
 function startAuto(c) {
   stopAuto();
   const s = session;
   const base = autoSecs();
   const btn = app.querySelector('[data-act="next"]');
-  const line = app.querySelector('.auto-line');
-  if (!base || !btn || s.chosen === null || s.autoPaused) { if (line) line.hidden = true; btn?.style.removeProperty('--auto-ms'); btn?.classList.remove('auto-run'); return; }
+  const chip = app.querySelector('.auto-chip');
+  const txt = chip?.querySelector('.auto-txt');
+  if (!base || !btn || s.chosen === null || s.autoPaused) { btn?.classList.remove('auto-run'); chip?.classList.remove('running'); return; }
   const secs = s.chosen ? base : base * 2;
   let left = secs;
-  btn.style.setProperty('--auto-ms', `${secs * 1000}ms`);
-  btn.classList.remove('auto-run'); void btn.offsetWidth; btn.classList.add('auto-run');
-  const label = line?.querySelector('.auto-left');
-  if (line) { line.hidden = false; label.textContent = `${left} s`; }
-  autoTick = setInterval(() => { left = Math.max(0, left - 1); if (label) label.textContent = `${left} s`; }, 1000);
+  for (const el of [btn, chip]) { el.style.setProperty('--auto-ms', `${secs * 1000}ms`); }
+  btn.classList.remove('auto-run'); chip.classList.remove('running'); void btn.offsetWidth;
+  btn.classList.add('auto-run'); chip.classList.add('running');
+  const lineLeft = app.querySelector('.auto-left');
+  const show = () => { txt.textContent = `${left}s`; if (lineLeft) lineLeft.textContent = `${left}s`; chip.setAttribute('aria-label', `Next question in ${left} seconds. Tap to change auto-next.`); };
+  show();
+  autoTick = setInterval(() => { left = Math.max(0, left - 1); show(); }, 1000);
   autoTimer = setTimeout(() => {
     stopAuto();
     // Only move on if the same answered card is still on screen.
@@ -470,13 +474,23 @@ function startAuto(c) {
   }, secs * 1000);
 }
 function pauseAuto() {
-  if (!session || session.chosen === null) return;
+  if (!session || session.chosen === null || !autoSecs()) return;
   session.autoPaused = true;
   stopAuto();
-  const btn = app.querySelector('[data-act="next"]');
-  btn?.classList.remove('auto-run');
+  app.querySelector('[data-act="next"]')?.classList.remove('auto-run');
+  const chip = app.querySelector('.auto-chip');
+  if (chip) chip.outerHTML = autoChipHTML();
+  app.querySelector('[data-act="auto"]')?.addEventListener('click', cycleAuto);
   const line = app.querySelector('.auto-line');
-  if (line) line.innerHTML = 'Auto-next paused for this question.';
+  if (line) line.textContent = 'Auto-next paused for this question.';
+}
+function cycleAuto() {
+  const i = AUTO_STEPS.indexOf(autoSecs());
+  P.settings.autoNext = AUTO_STEPS[(i + 1) % AUTO_STEPS.length];
+  save();
+  session.autoPaused = false;
+  renderSession();
+  app.querySelector('[data-act="auto"]')?.focus();
 }
 
 function renderSession() {
@@ -582,7 +596,7 @@ function footerHTML(c) {
   return `<div class="stack">
     ${s.chosen ? `<label class="check"><input type="checkbox" id="guessed" ${s.guessed ? 'checked' : ''}> I guessed. Show it to me again sooner</label>` : ''}
     <button class="btn auto-btn" data-act="next">Continue <span class="small inv">Enter</span></button>
-    ${autoSecs() && !s.autoPaused ? `<p class="small auto-line" aria-live="off">Next question in <span class="auto-left"></span> · <button class="linkbtn inline" data-act="auto-pause">Pause</button></p>` : ''}
+    ${autoSecs() && !s.autoPaused ? `<p class="small auto-line"><span class="auto-left-wrap">Next question in <b class="auto-left"></b> · </span><button class="linkbtn inline" data-act="auto-pause">Pause</button></p>` : ''}
   </div>`;
 }
 
@@ -596,14 +610,7 @@ function wireSession(c) {
   app.querySelector('[data-act="next"]')?.addEventListener('click', () => next(c));
   app.querySelector('#guessed')?.addEventListener('change', (e) => { session.guessed = e.target.checked; pauseAuto(); });
   app.querySelector('[data-act="auto-pause"]')?.addEventListener('click', pauseAuto);
-  app.querySelector('[data-act="auto"]').addEventListener('click', () => {
-    const i = AUTO_STEPS.indexOf(autoSecs());
-    P.settings.autoNext = AUTO_STEPS[(i + 1) % AUTO_STEPS.length];
-    save();
-    session.autoPaused = false;
-    renderSession();
-    app.querySelector('[data-act="auto"]')?.focus();
-  });
+  app.querySelector('[data-act="auto"]').addEventListener('click', cycleAuto);
   if (session.chosen !== null && c.format !== 'flip') startAuto(c);
   const nf = app.querySelector('#num-form');
   if (nf) {

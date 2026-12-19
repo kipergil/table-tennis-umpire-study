@@ -88,7 +88,7 @@ export function renderHelp() {
       <dt>Mixed topics</dt>
       <dd>Reviews mix all topics on purpose. At the table you never know which rule comes next, so practising that way trains you to recall the right one.</dd>
       <dt>Auto-next</dt>
-      <dd>Don't want to press Continue every time? On <a href="#study">Practice</a>, set <b>Next question</b> to “Automatically after…”, or while practising tap the <b>⏱ Auto</b> button at the top right to go to the next question by itself after 3, 5, 8 or 12 seconds. Tap it again to change the time or switch it off. Wrong answers get twice as long so you can read why. Tap <b>Pause</b> (or tick “I guessed”) to stay on a question.</dd>
+      <dd>Don't want to press Continue every time? On <a href="#study">Practice</a>, set <b>Next question</b> to “Automatically after…”, or while practising tap the <b>⏱ Auto-next</b> button at the top right (it then shows the seconds left) to go to the next question by itself after 3, 5, 8 or 12 seconds. Tap it again to change the time or switch it off. Wrong answers get twice as long so you can read why. Tap <b>Pause</b> (or tick “I guessed”) to stay on a question.</dd>
       <dt>Every answer counts</dt>
       <dd>Whether you answer in Today's practice, on the Practice page or in a test, the app uses that answer to decide when the card comes back. Cards you get wrong also collect under <b>My mistakes</b> until you get them right.</dd>
     </dl>
