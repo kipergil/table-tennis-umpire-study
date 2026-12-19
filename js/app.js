@@ -132,6 +132,7 @@ function go(name) {
 }
 function onHashChange() {
   if (skipHashChange) { skipHashChange = false; return; }
+  stopAuto();
   render();
 }
 // ☰ menu: the information pages (How to use, Become an umpire, Install, Ko-fi).
@@ -421,6 +422,7 @@ function prepCard() {
   session.chosen = null;
   session.typed = '';
   session.guessed = false;
+  session.autoPaused = false;
   session.selected = new Set();
   session.order = optionOrder(c);
 }
@@ -431,7 +433,49 @@ function renderStudy() {
   return renderPractice();
 }
 
+// Auto-next: after an answer, move on by itself after a few seconds (wrong answers get twice as long).
+const AUTO_STEPS = [0, 3, 5, 8, 12];
+let autoTimer = null, autoTick = null;
+function autoSecs() { return AUTO_STEPS.includes(P.settings.autoNext) ? P.settings.autoNext : 0; }
+function stopAuto() { clearTimeout(autoTimer); clearInterval(autoTick); autoTimer = autoTick = null; }
+function autoChipHTML() {
+  const v = autoSecs();
+  return `<button class="auto-chip ${v ? 'on' : ''}" data-act="auto" aria-label="Auto-next: ${v ? `${v} seconds` : 'off'}. Tap to change." title="Go to the next question automatically">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6v3l2 1.5M6.5 1.8h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>${v ? `${v}s` : 'Auto'}</span></button>`;
+}
+function startAuto(c) {
+  stopAuto();
+  const s = session;
+  const base = autoSecs();
+  const btn = app.querySelector('[data-act="next"]');
+  const line = app.querySelector('.auto-line');
+  if (!base || !btn || s.chosen === null || s.autoPaused) { if (line) line.hidden = true; btn?.style.removeProperty('--auto-ms'); btn?.classList.remove('auto-run'); return; }
+  const secs = s.chosen ? base : base * 2;
+  let left = secs;
+  btn.style.setProperty('--auto-ms', `${secs * 1000}ms`);
+  btn.classList.remove('auto-run'); void btn.offsetWidth; btn.classList.add('auto-run');
+  const label = line?.querySelector('.auto-left');
+  if (line) { line.hidden = false; label.textContent = `${left} s`; }
+  autoTick = setInterval(() => { left = Math.max(0, left - 1); if (label) label.textContent = `${left} s`; }, 1000);
+  autoTimer = setTimeout(() => {
+    stopAuto();
+    // Only move on if the same answered card is still on screen.
+    if (session === s && route() === 'study' && s.queue[s.pos] === c.id && s.chosen !== null && !document.hidden) next(c);
+  }, secs * 1000);
+}
+function pauseAuto() {
+  if (!session || session.chosen === null) return;
+  session.autoPaused = true;
+  stopAuto();
+  const btn = app.querySelector('[data-act="next"]');
+  btn?.classList.remove('auto-run');
+  const line = app.querySelector('.auto-line');
+  if (line) line.innerHTML = 'Auto-next paused for this question.';
+}
+
 function renderSession() {
+  stopAuto();
   const s = session;
   const c = byId[s.queue[s.pos]];
   const title = s.mode === 'drill' ? 'Practice' : 'Today';
@@ -440,7 +484,7 @@ function renderSession() {
   <div class="topbar">
     <button class="icon" data-act="end" aria-label="End session">✕</button>
     <span class="small">${title} · ${s.pos + 1} / ${s.queue.length}</span>
-    <span class="icon-spacer"></span>
+    ${autoChipHTML()}
   </div>
   <div class="meter thin" role="progressbar" aria-label="Progress through this session" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
   <article class="card" aria-live="polite">
@@ -532,7 +576,8 @@ function footerHTML(c) {
   if (s.chosen === null) return '';
   return `<div class="stack">
     ${s.chosen ? `<label class="check"><input type="checkbox" id="guessed" ${s.guessed ? 'checked' : ''}> I guessed. Show it to me again sooner</label>` : ''}
-    <button class="btn" data-act="next">Continue <span class="small inv">Enter</span></button>
+    <button class="btn auto-btn" data-act="next">Continue <span class="small inv">Enter</span></button>
+    ${autoSecs() && !s.autoPaused ? `<p class="small auto-line" aria-live="off">Next question in <span class="auto-left"></span> · <button class="linkbtn inline" data-act="auto-pause">Pause</button></p>` : ''}
   </div>`;
 }
 
@@ -544,7 +589,17 @@ function wireSession(c) {
   app.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', () => toggleOption(+b.dataset.toggle)));
   app.querySelector('[data-act="check"]')?.addEventListener('click', () => checkMulti(c));
   app.querySelector('[data-act="next"]')?.addEventListener('click', () => next(c));
-  app.querySelector('#guessed')?.addEventListener('change', (e) => { session.guessed = e.target.checked; });
+  app.querySelector('#guessed')?.addEventListener('change', (e) => { session.guessed = e.target.checked; pauseAuto(); });
+  app.querySelector('[data-act="auto-pause"]')?.addEventListener('click', pauseAuto);
+  app.querySelector('[data-act="auto"]').addEventListener('click', () => {
+    const i = AUTO_STEPS.indexOf(autoSecs());
+    P.settings.autoNext = AUTO_STEPS[(i + 1) % AUTO_STEPS.length];
+    save();
+    session.autoPaused = false;
+    renderSession();
+    app.querySelector('[data-act="auto"]')?.focus();
+  });
+  if (session.chosen !== null && c.format !== 'flip') startAuto(c);
   const nf = app.querySelector('#num-form');
   if (nf) {
     const inp = wireStepper(nf, c, (v) => { session.typed = v; });
@@ -607,6 +662,7 @@ function commit(c, grade, correct) {
 }
 
 function endSession() {
+  stopAuto();
   const s = session;
   session = null;
   if (s && s.results.length) {
