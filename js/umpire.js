@@ -64,7 +64,7 @@ const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
 
 export function renderUmpire() {
   ctx.app.innerHTML = `
-  <div class="topbar"><button class="icon" data-act="back" aria-label="Back">←</button><span class="brand">Become an umpire</span><span class="icon-spacer"></span></div>
+  <div class="topbar"><button class="icon" data-act="back" aria-label="Back">←</button><h1 class="brand">Become an umpire</h1><span class="icon-spacer"></span></div>
 
   <div class="panel ump-intro">
     <p>Table Tennis England and the ITTF use the same <b>five umpire levels</b>. Each country runs Levels 1 and 2, and the ITTF runs the three international badges.</p>

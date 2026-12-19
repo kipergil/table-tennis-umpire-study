@@ -106,7 +106,7 @@ export function installCardHTML(context, { dismissed = false } = {}) {
       <h2 class="h">Install TT Umpire Study on your ${here === 'desktop' ? 'computer' : 'phone'}</h2>
       <p class="note">Open it from your home screen like an app. It's free, needs no app store and works offline at venues.</p>
       ${button}
-      ${deferredPrompt ? '' : `<p class="small install-for">On ${esc(STEPS[here].name)}:</p>${stepsHTML(here)}`}
+      ${deferredPrompt ? '' : `<details class="install-other"><summary><b>How to install on ${esc(STEPS[here].name)}</b></summary>${stepsHTML(here)}</details>`}
       <details class="install-other"><summary>Steps for ${others.map((k) => STEPS[k].name).join(' or ')}</summary>
         ${others.map((k) => `<p class="small install-for">${esc(STEPS[k].name)}:</p>${stepsHTML(k)}`).join('')}
       </details>

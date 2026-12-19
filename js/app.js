@@ -185,7 +185,7 @@ function renderHome() {
   const lastExam = (P.exams || []).at(-1);
 
   app.innerHTML = `
-  <div class="topbar"><span class="brand">TT Umpire <em>Study</em></span><span class="small">${st ? `${st}-day streak` : 'Start a streak today'}</span></div>
+  <div class="topbar"><h1 class="brand">TT Umpire <em>Study</em></h1><span class="small">${st ? `${st}-day streak` : 'Start a streak today'}</span></div>
   ${P.settings.welcomed ? '' : `<div class="panel welcome">
     <h2 class="h">Welcome to TT Umpire Study</h2>
     <p class="note">Learn the rules of table tennis properly, whether you're training to umpire or just want to play fair and stop losing points to faults: a few minutes of practice a day, tests when you're ready, and a doubles serving-order trainer. Take two minutes to see how it works.</p>
@@ -301,7 +301,7 @@ function renderPractice() {
       <span class="choice-body"><b>${title}</b><span class="small">${desc}</span>${extra}</span>
     </label>`;
   app.innerHTML = `
-  <div class="topbar"><span class="brand">Practice</span></div>
+  <div class="topbar"><h1 class="brand">Practice</h1></div>
   <form class="panel stack" id="practice-form">
     <h2 class="h">What do you want to practise?</h2>
     <div class="choices" role="radiogroup" aria-label="What to practise">
@@ -442,10 +442,10 @@ function renderSession() {
     <span class="small">${title} · ${s.pos + 1} / ${s.queue.length}</span>
     <span class="icon-spacer"></span>
   </div>
-  <div class="meter thin" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+  <div class="meter thin" role="progressbar" aria-label="Progress through this session" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
   <article class="card" aria-live="polite">
     ${cardTags(c)}
-    <div class="q">${fmt(c.q)}</div>
+    <h1 class="q">${fmt(c.q)}</h1>
     ${diagramSVG(c.diagram)}${questionFigure(c)}
     ${c.format === 'flip' ? flipBody(c) : c.format === 'number' ? numberBody(c) : choiceBody(c)}
   </article>
@@ -637,7 +637,7 @@ function renderFinished() {
   // After a Today round, "Finish for today" already goes home, so no separate "Back to Today".
   const backLabel = from === 'exam' ? 'Back to test results' : from && !(sm.mode !== 'drill' && from === 'home') ? `Back to ${PLACE[from]}` : null;
   app.innerHTML = `
-  <div class="topbar"><span class="brand">${sm.mode === 'drill' ? 'Practice' : 'Today’s practice'} complete</span>
+  <div class="topbar"><h1 class="brand">${sm.mode === 'drill' ? 'Practice' : 'Today’s practice'} complete</h1>
     <button class="icon" data-act="close" aria-label="Close and go ${from ? `back to ${esc(PLACE[from])}` : 'home'}">✕</button></div>
   ${summaryHTML(sm)}
   <div class="panel stack next-steps">
@@ -701,7 +701,7 @@ function cardStatus(c) {
 function renderLibrary() {
   const pool = enabledCards();
   app.innerHTML = `
-  <div class="topbar"><span class="brand">Library</span><span class="small">${pool.length} cards</span></div>
+  <div class="topbar"><h1 class="brand">Library</h1><span class="small">${pool.length} cards</span></div>
   <div class="panel stack">
     <label class="sr" for="lib-q">Search cards</label>
     <input id="lib-q" class="search" type="search" placeholder="Search, e.g. time-out, 16 cm, 2.9.1" value="${esc(lib.q)}">
@@ -739,7 +739,7 @@ function renderLibrary() {
 function renderMore() {
   const paraCount = allCards.filter((c) => c.pack === 'para').length;
   app.innerHTML = `
-  <div class="topbar"><span class="brand">More</span></div>
+  <div class="topbar"><h1 class="brand">More</h1></div>
   <form class="panel stack" id="prefs">
     <h2 class="h">Study options</h2>
     <label class="field"><span>New cards per day</span><input id="pref-new" type="number" min="0" max="100" value="${P.settings.newPerDay}"></label>

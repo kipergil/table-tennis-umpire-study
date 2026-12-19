@@ -104,7 +104,7 @@ function renderQuestion() {
   </div>` : ''}
   <article class="card">
     ${cardTags(c)}
-    <div class="q">${fmt(c.q)}</div>
+    <h1 class="q">${fmt(c.q)}</h1>
     ${diagramSVG(c.diagram)}${questionFigure(c)}
     ${body(c, ans)}
   </article>
@@ -209,7 +209,7 @@ function renderResult() {
   const byLevel = breakdown(r.items, 'level').sort((a, b) => LEVEL_ORDER[a.k] - LEVEL_ORDER[b.k]);
   const byTopic = breakdown(r.items, 'topic').sort((a, b) => a.pct - b.pct);
   ctx.app.innerHTML = `
-  <div class="topbar"><span class="brand">Test results</span><button class="icon" data-act="close" aria-label="Close results and go back to Practice">✕</button></div>
+  <div class="topbar"><h1 class="brand">Test results</h1><button class="icon" data-act="close" aria-label="Close results and go back to Practice">✕</button></div>
   <p class="small result-date">${esc(fmtDate(r.date))}</p>
   <div class="panel result-head">
     <div class="spread">

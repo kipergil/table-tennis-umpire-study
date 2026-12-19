@@ -43,7 +43,7 @@ function barChart(id, data, { color = 'var(--table)', unit = '', ticksEvery = 7,
     const isTick = i % ticksEvery === 0 ? last - i >= ticksEvery / 2 || i === last : i === last;
     const tick = isTick ? `<text x="${i === last ? x + bw : x + bw / 2}" y="${H - 6}" text-anchor="${i === last ? 'end' : 'middle'}" class="ax">${esc(d.label)}</text>` : '';
     return `${path ? `<path d="${path}" fill="${color}"/>` : ''}${tick}
-      <rect class="hit" x="${L + i * cw}" y="${T}" width="${cw}" height="${H - T - B}" fill="transparent" tabindex="0" data-tip="${esc(d.tip)}" aria-label="${esc(d.tip)}"/>`;
+      <rect class="hit" x="${L + i * cw}" y="${T}" width="${cw}" height="${H - T - B}" fill="transparent" tabindex="0" role="img" data-tip="${esc(d.tip)}" aria-label="${esc(d.tip)}"/>`;
   }).join('');
   return `
   <figure class="chart" id="${id}">
@@ -127,7 +127,7 @@ export function renderStats() {
   const tr = P.trainer || { right: 0, wrong: 0, best: 0 };
 
   ctx.app.innerHTML = `
-  <div class="topbar"><span class="brand">Stats</span></div>
+  <div class="topbar"><h1 class="brand">Stats</h1></div>
   <div class="tiles">
     <div class="tile"><span class="small">Answers</span><b>${tot.r}</b></div>
     <div class="tile"><span class="small">Correct</span><b>${tot.r ? Math.round(100 * tot.c / tot.r) : 0}%</b></div>
