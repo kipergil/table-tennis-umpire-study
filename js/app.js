@@ -320,6 +320,9 @@ function renderPractice() {
       <span class="switch" aria-hidden="true"></span>
       <span><b>Test mode</b><span class="small">Timed, with no answers until the end. Then you get your score and a review of every mistake.</span></span>
     </label>
+    <label class="field auto-opts" ${st.test ? 'hidden' : ''}><span>Next question</span>
+      <select id="pr-auto">${AUTO_STEPS.map((v) => `<option value="${v}" ${autoSecs() === v ? 'selected' : ''}>${v ? `Automatically after ${v} seconds` : 'When I press Continue'}</option>`).join('')}</select>
+      <span class="small">Wrong answers wait twice as long. You can also change this with ⏱ during practice.</span></label>
     <div class="grid2 test-opts" ${st.test ? '' : 'hidden'}>
       <label class="field"><span>Time limit</span>
         <select id="pr-min">${MINUTES.map((m) => `<option value="${m}" ${st.minutes === m ? 'selected' : ''}>${m ? `${m} minutes` : 'No limit'}</option>`).join('')}</select></label>
@@ -357,6 +360,8 @@ function renderPractice() {
     const n = practicePool(f).length;
     const k = Math.min(n, f.count);
     form.querySelector('.test-opts').hidden = !f.test;
+    form.querySelector('.auto-opts').hidden = f.test;
+    P.settings.autoNext = +form.querySelector('#pr-auto').value; save();
     form.querySelector('#pr-match').textContent = n ? `${k} question${k === 1 ? '' : 's'} from ${practiceLabel(f)}${n > k ? ` (${n} available)` : ''}.` : 'No cards match. Choose something else or clear the question type.';
     const go = form.querySelector('#pr-go');
     go.disabled = !n;
