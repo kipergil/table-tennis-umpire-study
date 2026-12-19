@@ -479,3 +479,15 @@ details:not(.lib-card) > summary:not(:has(.row)) { min-height: 44px; padding-blo
 .btn { min-height: 44px; }
 .btn.small { min-height: 44px; }
 .field select, .filters select { min-height: 44px; }
+
+/* Auto-next: a quiet chip in the session top bar, and a bar that fills inside Continue. */
+.auto-chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--muted); font: 600 .8rem/1 var(--f-body); cursor: pointer; }
+.auto-chip svg { width: 16px; height: 16px; }
+.auto-chip:hover { color: var(--ink); background: var(--chip); }
+.auto-chip.on { color: var(--link); background: var(--chip); border-color: var(--line); }
+.auto-btn { position: relative; overflow: hidden; isolation: isolate; }
+.auto-btn.auto-run::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgba(255, 255, 255, .55); transform-origin: left; animation: auto-fill var(--auto-ms, 5000ms) linear forwards; }
+@keyframes auto-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .auto-btn.auto-run::after { animation: none; display: none; } }
+.auto-line { margin: 0; text-align: center; }
+.linkbtn.inline { min-height: 0; padding: 10px 4px; display: inline-block; font-size: inherit; text-decoration: underline; }
