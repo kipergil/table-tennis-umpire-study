@@ -21,7 +21,7 @@ const SECTIONS = [
 export function renderHelp() {
   const total = ctx.enabledCards().length;
   ctx.app.innerHTML = `
-  <div class="topbar"><span class="brand">How to use</span></div>
+  <div class="topbar"><h1 class="brand">How to use</h1></div>
 
   <div class="panel help-intro">
     <p class="help-lead">Know the rules. Play fair. Call it right.</p>

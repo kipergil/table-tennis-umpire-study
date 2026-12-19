@@ -42,7 +42,7 @@ export function renderTrainer() {
       <span class="pname">${p}</span><span class="prole">${role || '&nbsp;'}</span></button>`;
   };
   ctx.app.innerHTML = `
-  <div class="topbar"><button class="icon" data-act="back" aria-label="Leave the trainer">←</button><span class="brand">Doubles order</span><span class="small">${s.streak ? `${s.streak} in a row` : ''}</span></div>
+  <div class="topbar"><button class="icon" data-act="back" aria-label="Leave the trainer">←</button><h1 class="brand">Doubles order</h1><span class="small">${s.streak ? `${s.streak} in a row` : ''}</span></div>
   <div class="card">
     <div class="row"><span class="tag a">Advanced</span><span class="tag">Serving order</span><span class="tag fmt-scenario">Trainer</span></div>
     <div class="situation-box">
