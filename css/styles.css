@@ -502,3 +502,31 @@ details:not(.lib-card) > summary:not(:has(.row)) { min-height: 44px; padding-blo
 /* During practice the top bar (✕, progress, auto-next chip) stays in view while you scroll. */
 body.in-session .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); margin-inline: -4px; padding: 8px 4px; }
 .auto-left { font-variant-numeric: tabular-nums; }
+
+/* More table tennis tools */
+.tt-intro p { margin: 0; }
+.tt-hub { display: grid; grid-template-columns: 1fr; border: 2px solid var(--link); border-radius: 16px; overflow: hidden; background: var(--surface); text-decoration: none; color: var(--ink); }
+.tt-hub img, .tt-card img { width: 100%; height: auto; aspect-ratio: 640 / 430; object-fit: cover; display: block; background: var(--chip); }
+.tt-hub-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.tt-hub-body .tag { align-self: flex-start; }
+.tt-hub-body b { font: 700 1.4rem/1.1 var(--f-display); color: var(--link); }
+.tt-hub-cta { margin-top: 4px; font-weight: 700; color: var(--link); min-height: 44px; display: flex; align-items: center; }
+.tt-group { display: flex; flex-direction: column; gap: 8px; }
+.tt-group > .h { margin: 6px 0 0; }
+.tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.tt-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); text-decoration: none; color: var(--ink); }
+.tt-card:hover, .tt-hub:hover { border-color: var(--link); }
+.tt-card-body { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; }
+.tt-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tt-card-head b { color: var(--link); font-size: 1.05rem; }
+.tt-desc { font-size: .92rem; color: var(--ink); }
+.tt-note { margin: 0; text-align: center; }
+@media (min-width: 520px) { .tt-hub { grid-template-columns: 1fr 1fr; } .tt-hub img { height: 100%; aspect-ratio: auto; } }
+
+/* Footer menu: information pages, hidden while practising or in a test. */
+.site-foot { max-width: 560px; margin: 28px auto 0; padding: 14px 0 calc(24px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; text-align: center; }
+.site-foot nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 4px; }
+.site-foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--link); font-weight: 600; text-decoration: none; font-size: .88rem; }
+.site-foot nav a:hover { text-decoration: underline; }
+.site-foot p { margin: 4px 0 0; }
+body.in-session .site-foot { display: none; }

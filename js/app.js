@@ -10,6 +10,7 @@ import { initStats, renderStats } from './stats.js';
 import { initHelp, renderHelp } from './help.js';
 import { initInstall, installCardHTML, wireInstall } from './install.js';
 import { initUmpire, renderUmpire } from './umpire.js';
+import { initTools, renderTools } from './tools.js';
 
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
@@ -95,7 +96,7 @@ function weakestTopics() {
 }
 
 /* ---------- routing ---------- */
-const VIEWS = { home: renderHome, study: renderStudy, test: renderTestSetup, exam: renderExam, trainer: renderTrainer, library: renderLibrary, stats: renderStats, more: renderMore, help: renderHelp, umpire: renderUmpire };
+const VIEWS = { home: renderHome, study: renderStudy, test: renderTestSetup, exam: renderExam, trainer: renderTrainer, library: renderLibrary, stats: renderStats, more: renderMore, help: renderHelp, umpire: renderUmpire, tools: renderTools };
 // Pages that light up another menu item: the trainer, test setup and running tests live under Practice.
 const NAV_FOR = { trainer: 'study', test: 'study', exam: 'study' };
 
@@ -106,7 +107,7 @@ function route() {
 
 // Where the user was before the current page (for "Back" buttons).
 let lastRoute = 'home', prevRoute = 'home';
-const PLACE = { home: 'Today', study: 'Practice', test: 'Practice', exam: 'test results', library: 'Library', stats: 'Stats', more: 'More', trainer: 'Trainer', help: 'How to use', umpire: 'Become an umpire' };
+const PLACE = { home: 'Today', study: 'Practice', test: 'Practice', exam: 'test results', library: 'Library', stats: 'Stats', more: 'More', trainer: 'Trainer', help: 'How to use', umpire: 'Become an umpire', tools: 'More tools' };
 
 function render() {
   const r = route();
@@ -116,7 +117,7 @@ function render() {
   const tab = NAV_FOR[r] || r;
   nav.querySelectorAll('a:not([data-jump-install]):not(.nav-kofi):not([data-feedback])').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${tab}` ? 'page' : 'false'));
   // The ☰ button lights up while you're on one of its pages.
-  burger.classList.toggle('active', ['help', 'umpire'].includes(r));
+  burger.classList.toggle('active', ['help', 'umpire', 'tools'].includes(r));
   closeBurger();
   // Focus mode: hide the menu during a study session or an exam.
   document.body.classList.toggle('in-session', (r === 'study' && !!session) || (r === 'exam' && examActive()));
@@ -839,6 +840,7 @@ function renderMore() {
   ${supportHTML('more')}
   <a class="panel tool" href="#umpire"><b>Become an umpire</b><span class="small">Umpire levels, which ones this app covers, the steps to qualify and links to Table Tennis England and the ITTF.</span></a>
   <a class="panel tool" href="#feedback" data-feedback><b>Send feedback</b><span class="small">Found a wrong answer or a typo, have an idea, or want to say thanks? Messages go straight to the developer.</span></a>
+  <a class="panel tool" href="#tools"><b>More table tennis tools</b><span class="small">My other free apps: a scoreboard for umpires, scorecard snaps, rally analysis, gear comparison, camps and places to play.</span></a>
   <a class="panel tool" href="#help"><b>How to use TT Umpire Study</b><span class="small">How studying works, the menu, question types and keyboard shortcuts.</span></a>
   <div class="panel">
     <h2 class="h">Sources</h2>
@@ -940,9 +942,11 @@ async function boot() {
     kofi.href = manifest.support.url;
     kofi.querySelector('b').textContent = `Support on ${manifest.support.platform || 'Ko-fi'} ↗`;
     kofi.hidden = false;
+    const fk = document.getElementById('foot-kofi');
+    fk.href = manifest.support.url; fk.hidden = false;
   }
   initFeedback(manifest.feedback);
-  initExam(ctx); initTrainer(ctx); initStats(ctx); initHelp(ctx); initUmpire(ctx);
+  initExam(ctx); initTrainer(ctx); initStats(ctx); initHelp(ctx); initUmpire(ctx); initTools(ctx);
   // When the browser offers one-tap install, redraw Today / How to use so the button appears.
   initInstall(() => { if (['home', 'help'].includes(route()) && !session) render(); });
   window.addEventListener('hashchange', onHashChange);
