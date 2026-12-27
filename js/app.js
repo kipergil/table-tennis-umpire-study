@@ -840,7 +840,7 @@ function renderMore() {
   ${supportHTML('more')}
   <a class="panel tool" href="#umpire"><b>Become an umpire</b><span class="small">Umpire levels, which ones this app covers, the steps to qualify and links to Table Tennis England and the ITTF.</span></a>
   <a class="panel tool" href="#feedback" data-feedback><b>Send feedback</b><span class="small">Found a wrong answer or a typo, have an idea, or want to say thanks? Messages go straight to the developer.</span></a>
-  <a class="panel tool" href="#tools"><b>More table tennis tools</b><span class="small">My other free apps: a scoreboard for umpires, scorecard snaps, rally analysis, gear comparison, camps and places to play.</span></a>
+  <a class="panel tool" href="#tools"><b>More table tennis tools</b><span class="small">My other free apps: a scoreboard for umpires, scorecard snaps, gear comparison, camps and places to play.</span></a>
   <a class="panel tool" href="#help"><b>How to use TT Umpire Study</b><span class="small">How studying works, the menu, question types and keyboard shortcuts.</span></a>
   <div class="panel">
     <h2 class="h">Sources</h2>
