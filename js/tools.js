@@ -17,8 +17,6 @@ const GROUPS = [
       desc: 'Snap a photo of a table tennis, padel or pickleball scorecard to get a clean PDF, a shareable link and an Instagram-ready result card.' }
   ] },
   { title: 'Train and improve', items: [
-    { name: 'RallyTrack', url: 'https://table-tennis-rally-track.vercel.app/', img: 'rallytrack', tag: 'For players',
-      desc: 'Table tennis analysis from one phone camera: shots, speeds, landing spots, score and technique tips, all worked out on your phone.' },
     { name: 'Table Tennis Camps', url: 'https://www.tabletenniscamps.com/', img: 'table-tennis-camps', tag: 'Worldwide',
       desc: 'A weekly-refreshed feed of table-tennis camps worldwide: holiday, adult, high-performance and residential.' }
   ] },
