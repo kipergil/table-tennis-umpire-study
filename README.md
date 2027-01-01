@@ -84,6 +84,7 @@ data/cards/*.json         cards: basic, intermediate, advanced, exam-style, para
 sw.js                     offline cache (service worker)
 manifest.webmanifest      install-as-app details; icons/ holds the icons
 tools/validate-cards.mjs  card checker
+scripts/build-seo.mjs     builds the rules pages, share images and sitemap from the cards
 tests/                    unit tests
 ```
 
@@ -91,6 +92,7 @@ tests/                    unit tests
 
 ```sh
 node tools/validate-cards.mjs      # every card has a valid level, topic, format, answer, range and source
+node scripts/build-seo.mjs         # after changing cards: rebuild the rules pages and sitemap (--images for share images)
 node --test tests/*.test.mjs       # scheduler, grading, doubles order (3,000 random cases), offline file list
 ```
 

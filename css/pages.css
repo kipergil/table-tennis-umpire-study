@@ -1,0 +1,36 @@
+/* Static rules pages (rules/, table-tennis-rules-quiz/, become-a-table-tennis-umpire/).
+   Built by scripts/build-seo.mjs; they share css/styles.css with the app. */
+.page-head { max-width: 760px; margin: 0 auto; padding: 12px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.page-brand { font: 700 1.5rem/44px var(--f-display); letter-spacing: .02em; color: var(--ink); text-decoration: none; display: inline-block; white-space: nowrap; }
+.page-brand span { color: var(--ball-ink); }
+.page-head .btn { width: auto; padding: 10px 14px; min-height: 44px; white-space: nowrap; }
+.shell.page { max-width: 760px; padding-left: 16px; padding-right: 16px; }
+.page-h1 { font: 700 2rem/1.05 var(--f-display); margin: 0; text-wrap: balance; }
+.page-lead { font-size: 1.05rem; margin: 0; }
+.page-jump { margin: 0; }
+.page-jump a, .crumbs a, .rel-list a, .qa a { color: var(--link); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: .88rem; color: var(--muted); }
+.crumbs li { display: flex; align-items: center; min-height: 44px; }
+.crumbs li + li::before { content: "›"; margin-right: 6px; }
+.crumbs a { display: inline-flex; min-height: 44px; align-items: center; }
+.page-cta p { margin: 0 0 12px; }
+.qa { border-top: 1px solid var(--line); padding: 14px 0; }
+.qa:first-of-type { border-top: 0; padding-top: 4px; }
+.qa h3 { font-size: 1.02rem; line-height: 1.35; margin: 0 0 8px; }
+.qa-opts { margin: 0 0 8px; padding-left: 1.2em; color: var(--muted); }
+.qa-opts li.ok { color: var(--good-ink); font-weight: 600; }
+.qa-opts li.ok::after { content: " ✓"; }
+.qa-answer { margin: 0 0 6px; }
+.qa-detail { margin: 0 0 8px; }
+.qa-hint { margin: 0 0 8px; font-style: italic; }
+.qa-calls { margin: 0 0 8px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .92rem; }
+.qa-calls dt { font-weight: 600; color: var(--muted); }
+.qa-calls dd { margin: 0; }
+.qa-refs { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.topic-card { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); min-height: 44px; }
+.topic-card b { color: var(--link); }
+.topic-card:hover { border-color: var(--link); }
+.rel-list { margin: 0 0 8px; padding-left: 1.2em; display: grid; gap: 2px; }
+.rel-list li a { display: inline-block; padding: 8px 0; }
+.page-foot nav a { font-size: .85rem; }
