@@ -1,0 +1,33 @@
+# TT Umpire Study
+
+> A free study app for the table tennis rules: spaced-repetition flashcards, practice tests and a doubles serving-order trainer, based on the ITTF Laws of Table Tennis (2023-24) and the ITTF Handbook for Match Officials (17th edition). For umpires working towards a qualification and for club, league and casual players. No account, no adverts, works offline.
+
+Every answer on these pages cites its clause in the ITTF Laws of Table Tennis ("Law") or the Handbook for Match Officials ("HMO"). For anything official, check the current ITTF documents: https://www.ittf.com/committees/umpires-referees/documents
+
+## Rules by topic
+
+- [Table tennis serve rules](https://table-tennis-umpire-study.vercel.app/rules/service/): The table tennis service rules in 32 questions and answers: the toss, the open palm, hiding the ball, lets and faults, each with its ITTF Laws clause.
+- [Let, net and edge ball rules](https://table-tennis-umpire-study.vercel.app/rules/let-net-and-edge/): When is it a let, when is it a point? 40 questions on net balls, edge balls, double bounces, volleys and touching the table, with ITTF clauses.
+- [Table tennis doubles rules and serving order](https://table-tennis-umpire-study.vercel.app/rules/doubles/): Doubles serving and receiving order, the diagonal serve and changing ends in 28 questions and answers, each with its ITTF Laws clause.
+- [Table tennis scoring, games and matches](https://table-tennis-umpire-study.vercel.app/rules/scoring/): How table tennis scoring works: games to 11, the 2-point lead, serve changes, changing ends and the order of play, in 30 questions and answers.
+- [Table tennis racket, rubber and equipment rules](https://table-tennis-umpire-study.vercel.app/rules/equipment/): Racket, rubber, ball, net and table rules in 34 questions and answers: colours, authorised coverings, racket tests and damage, with ITTF clauses.
+- [Table tennis time-outs, intervals and breaks](https://table-tennis-umpire-study.vercel.app/rules/time-outs-and-intervals/): Time-outs, practice, intervals between games, towelling and injury breaks in table tennis, in 21 questions and answers with ITTF clauses.
+- [The table tennis expedite system](https://table-tennis-umpire-study.vercel.app/rules/expedite-system/): When the expedite system starts, how it changes serving and how 13 strokes win the receiver the point: 14 questions and answers with ITTF clauses.
+- [Yellow and red cards, advice and behaviour](https://table-tennis-umpire-study.vercel.app/rules/yellow-and-red-cards/): Yellow and red cards, penalty points, coaching advice between rallies and bad behaviour in table tennis, in 22 questions and answers.
+- [Table tennis umpire hand signals and calls](https://table-tennis-umpire-study.vercel.app/rules/umpire-signals/): The umpire’s hand signals and calls for points, lets, faults and the score, in 33 questions and answers from the Handbook for Match Officials.
+- [Umpire and referee duties, and appeals](https://table-tennis-umpire-study.vercel.app/rules/umpires-and-referees/): What the umpire, assistant umpire and referee decide in table tennis, and how appeals work, in 20 questions and answers with ITTF clauses.
+- [Table tennis clothing and playing conditions](https://table-tennis-umpire-study.vercel.app/rules/clothing-and-conditions/): Shirt and shorts colours, numbers and advertising, lighting and the playing area in table tennis: 17 questions and answers with ITTF clauses.
+- [Table tennis definitions](https://table-tennis-umpire-study.vercel.app/rules/definitions/): What a rally, let, point, racket hand, free hand and the court mean in the Laws of Table Tennis: 18 questions and answers with clauses.
+- [Para table tennis rules](https://table-tennis-umpire-study.vercel.app/rules/para-table-tennis/): Para table tennis rules for wheelchair and standing players: serves, lets and the wheelchair in 19 questions and answers with ITTF clauses.
+
+## Overview, quiz and data
+
+- [Table tennis rules quiz](https://table-tennis-umpire-study.vercel.app/table-tennis-rules-quiz/): 72 table tennis rules quiz questions with answers: 47 true or false and 25 umpire decisions, in the style of a Level 1 umpire exam.
+- [How to become a table tennis umpire](https://table-tennis-umpire-study.vercel.app/become-a-table-tennis-umpire/): The five table tennis umpire levels, from Level 1 Basic Umpire to the ITTF Gold Badge: what each involves, how to qualify and official course links.
+- [Table tennis rules in numbers](https://table-tennis-umpire-study.vercel.app/rules/in-numbers/): Net height, ball size and weight, toss height, time-outs and the expedite count: 21 numbers from the table tennis rules, with ITTF clauses and a CSV.
+- [Table tennis rules, explained by topic](https://table-tennis-umpire-study.vercel.app/rules/): Learn the table tennis rules by topic: serves, lets, scoring, doubles, equipment, time-outs and signals. 328 questions and answers with ITTF clauses.
+- [Rules in numbers as CSV](https://table-tennis-umpire-study.vercel.app/rules/in-numbers/table-tennis-rules-in-numbers.csv): the same figures as a CSV file.
+
+## The app
+
+- [TT Umpire Study app](https://table-tennis-umpire-study.vercel.app/): daily practice, tests, the doubles serving-order trainer and progress stats (runs in the browser).

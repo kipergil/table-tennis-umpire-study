@@ -151,7 +151,25 @@ What changed:
 | Check | After Phase 1 | After Phase 2 (local build) |
 |---|---|---|
 | Indexable URLs | 1 | 17 |
-| Words in server HTML (all pages) | 176 | 43,000+ |
+| Words in server HTML (all pages) | 176 | about 42,500 |
 | Crawl problems | 0 | 0 |
 | Largest page | 7 KB | 56 KB (the quiz) |
 | Accessibility (axe, 5 pages × phone/desktop × light/dark) | — | 0 violations |
+
+## Phases 3 and 4: content, linkable asset and search engine setup
+
+- **Linkable asset:** `/rules/in-numbers/` lists every card whose answer is a number: net height, ball size and weight, toss height, time limits, the expedite count and more. Each links to its clause and explanation. There's a CSV download and `Dataset` markup. The page explains how it's made and invites links, and it rebuilds itself from the cards.
+- **Guides:** three drafts in `docs/drafts/` (rules for beginners, doubles serving order, a legal-serve checklist). Every statement is tied to a card ID and its ITTF clause; a script checked that each cited clause is in the cited card's references. Not published.
+- **`docs/seo-outreach.md`:** Search Console and Bing steps, a checklist for after changing cards, who might link and why, and the badge snippet.
+- **Badge:** `img/badge.svg` plus a copy-paste snippet, also shown on `/rules/in-numbers/`.
+- **IndexNow:** a key file at the site root and `scripts/indexnow.mjs`, which submits sitemap URLs whose `lastmod` is in the last N days.
+- **`llms.txt`:** built from the same data as the pages, so it stays current.
+- **Trailing slashes:** `vercel.json` sets `trailingSlash: true`, so `/rules/service` redirects to the canonical `/rules/service/` and no longer serves a duplicate.
+- **Keeping it running:** the site has no scheduled publishing routine. The checklist in `docs/seo-outreach.md` (validate → build → test → crawl → IndexNow) is the routine, and the tests enforce the build step.
+
+| Check | Start | Now (local build) |
+|---|---|---|
+| Indexable URLs | 1 | 18 |
+| Crawl problems | 4 | 0 |
+| Words in server HTML (all pages) | 103 | 43,383 |
+| Largest page | 3 KB | 55 KB |
