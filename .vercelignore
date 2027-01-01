@@ -1,0 +1,5 @@
+# Internal files that are not part of the site
+docs/
+scripts/
+tests/
+tools/
