@@ -7,12 +7,12 @@ import { esc } from './ui.js';
 let ctx = null;
 export function initUmpire(c) { ctx = c; }
 
-const CHECKED = 'November 2026';
+export const CHECKED = 'November 2026';
 
-const LEVELS = [
+export const LEVELS = [
   { n: 1, name: 'Basic Umpire', badge: 'l1', where: 'Local leagues and competitions',
     exam: 'Course of 16+ hours on the Laws of Table Tennis, finished with a written exam. In England: an online module and exam, then a practical session.',
-    cover: 'strong', coverText: 'Strong: all the Laws, the Basic and Intermediate levels, and the 75 exam-style cards based on a Level 1 test paper.' },
+    cover: 'strong', coverText: 'Strong: all the Laws, the Basic and Intermediate levels, and the exam-style cards based on a Level 1 test paper.' },
   { n: 2, name: 'National Umpire', badge: 'l2', where: 'National competitions and some lower-level international events',
     exam: 'Laws and Regulations (ITTF Handbook chapters 2 and 3), the Handbook for Match Officials and the list of authorised racket coverings (LARC). Written exam, oral interview and a practical exam at the table.',
     cover: 'good', coverText: 'Good for the written exam: Intermediate and Advanced cover the Handbook for Match Officials in depth. Regulations appear where the handbook explains them. The interview and practical aren’t covered.' },
@@ -27,9 +27,9 @@ const LEVELS = [
     cover: 'none', coverText: 'Beyond this app: based on assessed performance at events.' }
 ];
 
-const COVER_LABEL = { strong: '✓ Strong', good: '✓ Good', partial: '◐ Partly', none: '— Not covered' };
+export const COVER_LABEL = { strong: '✓ Strong', good: '✓ Good', partial: '◐ Partly', none: '— Not covered' };
 
-const STEPS = [
+export const STEPS = [
   { t: 'Learn the rules', d: 'Start with the <b>Basic</b> level here, then Intermediate. Use <b>Test mode</b> on the Practice page to check you’re ready.', cta: ['#study', 'Start practising'] },
   { t: 'Take a Level 1 umpire course', d: 'No experience is needed. In England the course is an online learning module and online exam, followed by a practical session. Under 16? Clubs and schools can run the <b>Junior Umpire Award</b>.', link: ['https://ttehub.com/events/courses', 'Book a course with Table Tennis England'] },
   { t: 'Umpire as often as you can', d: 'Volunteer at local leagues, county and regional tournaments. Join your nearest <b>Technical Officials Academy</b> for support and a mentor.', link: ['https://www.tabletennisengland.co.uk/officials/technical-officials-academy/', 'Find a Technical Officials Academy'] },
@@ -39,7 +39,7 @@ const STEPS = [
   { t: 'Gold Badge (Level 5)', d: 'After two years as a Blue Badge umpire: pass the Advanced Rules Exam again and average at least 85% in performance assessments.' }
 ];
 
-const LINKS = [
+export const LINKS = [
   { group: 'Table Tennis England', items: [
     ['Become an umpire', 'The umpire pathway and how to start', 'https://www.tabletennisengland.co.uk/officials/umpire/'],
     ['Book an umpiring course', 'Upcoming courses on TTE Hub', 'https://ttehub.com/events/courses'],

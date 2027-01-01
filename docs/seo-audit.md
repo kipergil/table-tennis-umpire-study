@@ -118,3 +118,40 @@ What changed:
 | Words in server HTML | 103 | 176 |
 | JSON-LD types | none | WebSite, Organization, WebApplication |
 | CLS (throttled phone) | 0.243 | 0 |
+
+## Phase 2: pages generated from the card data
+
+`scripts/build-seo.mjs` builds 16 static pages from `data/cards/*.json` and `js/umpire.js`. Every question, answer, explanation and clause reference on them comes from the cards; every count is computed. `tests/seo.test.mjs` fails if a page is out of date, over the title or description limit, has more or fewer than one H1, has invalid JSON-LD, or is linked from fewer than two other pages.
+
+| Page | Cluster | Cards |
+|---|---|---|
+| `/rules/` | 1. table tennis rules (hub, links to every topic) | all topic cards |
+| `/rules/service/` | 2. serve rules | service topic |
+| `/rules/let-net-and-edge/` | 3. let, net, edge | rally topic |
+| `/rules/doubles/` | 4. doubles and serving order | questions that mention doubles |
+| `/rules/scoring/` | 5. scoring | game topic |
+| `/rules/equipment/` | 6. racket, rubber | equipment topic |
+| `/rules/time-outs-and-intervals/` | 7. time-outs | continuity topic |
+| `/rules/expedite-system/` | 7. expedite | expedite topic |
+| `/rules/yellow-and-red-cards/` | 8. cards and behaviour | behaviour topic |
+| `/rules/umpire-signals/` | 9. signals | signals topic |
+| `/rules/umpires-and-referees/` | officials | officials topic |
+| `/rules/clothing-and-conditions/` | clothing | clothing topic |
+| `/rules/definitions/` | definitions | definitions topic |
+| `/rules/para-table-tennis/` | 10. para | para topic |
+| `/become-a-table-tennis-umpire/` | 11. become an umpire | umpire levels, steps and links |
+| `/table-tennis-rules-quiz/` | 12. quiz, exam questions | the exam-style deck |
+
+- Exam-style cards appear only on the quiz page, so it doesn't repeat the topic pages. Doubles questions also appear on their own topic page; the doubles page answers a different search.
+- Each page has a visible breadcrumb, `BreadcrumbList`, `WebPage`/`CollectionPage`, `FAQPage` (the first 10 questions, all visible on the page), its own share image in `img/og/`, and links to every other topic in the footer.
+- A page with fewer than 3 cards (`MIN_CARDS`) would be published with `noindex` and left out of the sitemap. None is below it today.
+- The app links to `/rules/` and the quiz from its footer, and to four topic pages from its server-side intro.
+- No `hreflang` or other languages: the audience searches in English (see the confirmed values).
+
+| Check | After Phase 1 | After Phase 2 (local build) |
+|---|---|---|
+| Indexable URLs | 1 | 17 |
+| Words in server HTML (all pages) | 176 | 43,000+ |
+| Crawl problems | 0 | 0 |
+| Largest page | 7 KB | 56 KB (the quiz) |
+| Accessibility (axe, 5 pages × phone/desktop × light/dark) | — | 0 violations |

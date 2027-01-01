@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, SITE, pages } from '../scripts/build-seo.mjs';
+import { ROOT, SITE, pages, buildAll } from '../scripts/build-seo.mjs';
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -48,4 +48,20 @@ test('robots.txt allows crawling and points to the sitemap', () => {
   const r = read('robots.txt');
   assert.match(r, /^Sitemap: https:\/\/table-tennis-umpire-study\.vercel\.app\/sitemap\.xml$/m);
   assert.doesNotMatch(r, /^Disallow: \/\s*$/m);
+});
+
+test('generated rules pages match the card data (run node scripts/build-seo.mjs)', () => {
+  const strip = (h) => h.replace(/"dateModified":"[^"]*"/g, '').replace(/ · updated [^<]*/g, '');
+  for (const b of buildAll().built) {
+    assert.equal(strip(read(b.path + 'index.html')), strip(b.html), `${b.path} is out of date`);
+  }
+});
+
+test('every generated page is linked from at least two other pages', () => {
+  const built = buildAll().built;
+  const all = [{ path: '', html: read('index.html') }, ...built];
+  for (const b of built) {
+    const from = all.filter((o) => o.path !== b.path && o.html.includes(`href="/${b.path}"`)).length;
+    assert.ok(from >= 2, `/${b.path} is linked from ${from} page(s)`);
+  }
 });
