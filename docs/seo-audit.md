@@ -1,0 +1,98 @@
+# SEO audit: TT Umpire Study
+
+## Confirmed values
+
+| Variable | Value |
+|---|---|
+| `LIVE_URL` | https://table-tennis-umpire-study.vercel.app (the only domain; no custom domain) |
+| `WHAT_THE_SITE_IS` | A free study app for the table tennis rules: spaced-repetition flashcards, practice tests and a doubles serving-order trainer, based on the ITTF Laws of Table Tennis and the Handbook for Match Officials, for umpires and players. |
+| `AUDIENCE_AND_MARKETS` | Umpires and club/league players. UK (England) first, then other English-speaking countries (US, Ireland, Australia, Canada, India). English only. |
+| `CONTENT_SOURCE` | JSON files in the repo (`data/cards/*.json`) and page text in `js/*.js`. Editable through PRs. Draft guides go to `docs/drafts/` and are not published until the owner says so. |
+| `OWNER_RULES` | Follow `CLAUDE.md`: push, open and merge PRs and deploy without asking. Never delete anything on Vercel or GitHub, never force-push, never delete a public page. |
+
+## Phase 0 baseline (measured 1 January 2027)
+
+### How the site is built
+
+- Static HTML, CSS and ES modules, no build step, hosted on Vercel from `main`.
+- One HTML document (`index.html`). Every screen (Today, Practice, Library, How to use, Become an umpire...) is a hash route (`#library`, `#help`) rendered by JavaScript. Search engines treat `/#anything` as the same URL as `/`, so **the site has exactly one indexable URL**.
+- The 372 question cards, each with an answer, an explanation and a clause reference, are only fetched as JSON by the browser. None of that text is in server-side HTML.
+
+### Crawl (`scripts/seo_crawl.py`, live site)
+
+| Check | Result |
+|---|---|
+| Indexable URLs | 1 (`/`) |
+| `sitemap.xml` | missing (404) |
+| `robots.txt` | missing (404) |
+| Title | "TT Umpire Study" (15 chars, no keyword) |
+| Meta description | 209 chars (limit 155) |
+| H1 in server HTML | 0 (the H1 is added by JavaScript) |
+| Canonical | missing |
+| Open Graph / Twitter tags | missing |
+| JSON-LD | none |
+| Words in server HTML | 103 |
+| HTML size | 3.2 KB |
+| Broken internal links | 0 |
+
+### Speed (Moto G4 profile, 4× CPU slowdown, 1.6 Mbps, 150 ms latency, live site)
+
+| Page | LCP | CLS | TBT | Transfer |
+|---|---|---|---|---|
+| `/` (Today) | 2.2 s | 0.243 | 17 ms | 143 KB |
+| `/#library` (listing) | 2.2 s | 0.245 | 52 ms | 143 KB |
+| `/#help` (detail) | 2.1 s | 0.245 | 0 ms | 143 KB |
+
+LCP and TBT are good. **CLS is poor** (Google's "good" threshold is 0.1): the page paints an empty shell, then the web fonts swap and the JavaScript fills `<main>`. INP wasn't measured in the lab; TBT stands in for it.
+
+### Structured data gaps
+
+| Page type | Should have | Has |
+|---|---|---|
+| Home | `WebSite` (name, alternateName, url), `Organization` or `Person` publisher (name, url, logo, sameAs), `WebApplication` (name, applicationCategory, operatingSystem, offers price 0, isAccessibleForFree) | nothing |
+| Topic pages (to build) | `CollectionPage` + `ItemList`, `BreadcrumbList`, `FAQPage` answered from the cards | don't exist |
+| Quiz page (to build) | `Quiz` (educational), `BreadcrumbList` | doesn't exist |
+| Become an umpire / How to use | `WebPage` + `BreadcrumbList` | hash routes, not indexable |
+
+### Search Console and Bing: what the owner has to export
+
+The site isn't verified in either tool yet (no verification file or meta tag in the repo). After Phase 1 is live:
+
+1. Google Search Console: add a **URL-prefix property** for `https://table-tennis-umpire-study.vercel.app/` (a Domain property isn't possible on a `vercel.app` subdomain), verify with the HTML-tag method, then submit `sitemap.xml`.
+2. After four weeks, export **Performance → Queries** and **Pages** (last 28 days) and **Indexing → Pages** (indexed count), and add them to this file as the real baseline.
+3. Bing Webmaster Tools: **Import from Google Search Console**.
+
+## Keyword research
+
+Source: Google autocomplete (`suggestqueries.google.com`, English) for 36 seed queries in six markets: GB, US, IE, AU, CA, IN. 274 distinct suggestions came back; about 240 of them are about table tennis. Almost all were the same in all six markets, which supports one English site without country variants. `table tennis rules uk` and `table tennis rules australia` are the only country-specific suggestions.
+
+**Autocomplete gives no search volumes.** The order of clusters below is a judgement from how many variations each seed produced, not data. Replace it with Search Console data after four weeks.
+
+I couldn't check who ranks now: Bing and DuckDuckGo result pages didn't return usable results from this environment, so no competitor analysis is recorded rather than guessed.
+
+### Clusters and the page that should answer each
+
+| # | Cluster (example suggestions) | Intent | Cards that match | Page |
+|---|---|---|---|---|
+| 1 | table tennis rules, rules and regulations, basic rules, rules for beginners, 10 rules of table tennis, simple rules, ping pong rules | learn the rules | all 372; 86 Basic | `/rules/` hub; `/` home |
+| 2 | serve rules, service rules, ittf service rules, serve rules 30 degrees / angle, toss height, throw height, illegal serve, serve rules doubles, let serve | service | 43 service | `/rules/service/` |
+| 3 | table tennis let, let rules, net rules, hitting the net, ball touch net, edge ball, edge rules, double bounce, is it legal to volley / touch the table / switch hands | rally, let and point | 62 rally | `/rules/let-net-and-edge/` |
+| 4 | doubles rules, doubles serving order, doubles serving rules, ping pong doubles serving order | doubles order | 41 mention doubles | `/rules/doubles/` + the serving-order trainer |
+| 5 | scoring, scoring rules, scoring system, scoring to 21, rules and scoring | game and match | 34 game | `/rules/scoring/` |
+| 6 | racket rules, bat rules, rubber rules, rubber colour rules, blade rules, racket size, is boosting legal, net regulation height | equipment | 41 equipment | `/rules/equipment/` |
+| 7 | time out rules, time limit, expedite rule, expedite system | continuity and expedite | 30 + 16 | `/rules/time-outs/`, `/rules/expedite/` |
+| 8 | yellow card, yellow and red card, yellow card rules, free hand | behaviour | 28 behaviour | `/rules/yellow-and-red-cards/` |
+| 9 | umpire signals, umpire hand signals, officials hand signals, referee signals | calls and signals | 36 signals | `/rules/umpire-signals/` |
+| 10 | para table tennis rules, paralympic table tennis rules, ittf para rules | para | 19 para | `/rules/para-table-tennis/` |
+| 11 | how to become a table tennis umpire / referee, umpire course, umpire course online, umpire training, table tennis england umpire course, international umpire | become an official | — | `/become-a-table-tennis-umpire/` |
+| 12 | umpire exam, umpire exam questions, international umpire test paper, rules quiz, quiz questions, quiz true or false, questions and answers | test yourself | 372 | `/table-tennis-rules-quiz/` |
+| 13 | ittf handbook for match officials (pdf, 2025, 2026), ittf rules pdf, laws of table tennis | find the official document | — | not targeted as a page (users want the ITTF PDF). The hub links to the official ITTF source. |
+
+Left out as off-topic: `table tennis scoring app / board / website` (the owner's TT Scoreboard app serves that, linked from the tools page), `umpire salary`, `umpire uniform / kit`, `referee chair`, place names (`letchworth`, `letterkenny`), `rules in hindi` (not an English-language market here).
+
+## Plan
+
+- **Phase 1**: title, description, canonical, Open Graph and Twitter tags, `WebSite`, `WebApplication` and publisher JSON-LD, a server-side H1 and intro text, `robots.txt`, `sitemap.xml`, and a CLS fix.
+- **Phase 2**: static, crawlable pages generated from the card data for clusters 1–12 (topic pages with real questions, answers and clause references, an FAQ built from the cards, `ItemList`, `BreadcrumbList` and `FAQPage` markup, and links into the app). Thin pages get `noindex`.
+- **Phase 3**: guide drafts in `docs/drafts/` and one linkable asset built from the data.
+- **Phase 4**: `docs/seo-outreach.md`, a badge, IndexNow and `llms.txt`.
