@@ -13,7 +13,7 @@
 // a page with fewer than MIN_CARDS cards is published with noindex and left out of the sitemap,
 // but never deleted once it has been public.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -129,7 +129,7 @@ const TOPIC_PAGES = [
 
 const FOOT_LINKS = () => [
   ['rules/', 'All rules'], ...TOPIC_PAGES.map((p) => [`rules/${p.slug}/`, p.nav]),
-  ['rules/in-numbers/', 'Rules in numbers'], ['table-tennis-rules-quiz/', 'Rules quiz'], ['become-a-table-tennis-umpire/', 'Become an umpire']
+  ['rules/in-numbers/', 'Rules in numbers'], ['guides/', 'Guides'], ['table-tennis-rules-quiz/', 'Rules quiz'], ['become-a-table-tennis-umpire/', 'Become an umpire']
 ];
 
 function page({ path, title, desc, h1, crumbs, body, ld, noindex, image, modified }) {
@@ -204,7 +204,8 @@ const appCTA = (text = 'Practise these questions in the app') => `
     <a class="btn" href="/#study">${esc(text)}</a>
   </div>`;
 
-function topicPage(def, cards, modified) {
+function topicPage(def, cards, modified, guides = []) {
+  const mine = guides.filter((g) => g.topics.includes(def.slug));
   const list = sortCards(cards);
   const n = list.length;
   const path = `rules/${def.slug}/`;
@@ -220,6 +221,8 @@ function topicPage(def, cards, modified) {
 ${appCTA()}
 ${sections}
   <section class="panel related">
+    ${mine.length ? `<h2 class="h">Guides</h2>
+    <ul class="rel-list">${mine.map((g) => `<li><a href="/guides/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul>` : ''}
     <h2 class="h">More table tennis rules</h2>
     <ul class="rel-list">${others.map((p) => `<li><a href="/rules/${p.slug}/">${esc(p.nav)}</a></li>`).join('')}<li><a href="/table-tennis-rules-quiz/">Rules quiz: true or false and umpire decisions</a></li><li><a href="/become-a-table-tennis-umpire/">How to become a table tennis umpire</a></li></ul>
     <p><a href="/rules/">All table tennis rules by topic</a></p>
@@ -411,6 +414,123 @@ ${appCTA('Learn them with flashcards')}`;
   };
 }
 
+// ---- Guides: content/guides/*.md with front matter. Only status: published is built. ---------
+
+export const GUIDE_DIR = 'content/guides';
+
+function parseGuide(file) {
+  const raw = read(`${GUIDE_DIR}/${file}`);
+  const [, fm, body] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const meta = {};
+  for (const line of fm.split('\n')) {
+    const m = line.match(/^([a-z_]+):\s*(.*)$/);
+    if (m && m[2]) meta[m[1]] = m[2].trim();
+  }
+  const title = (body.match(/^# (.+)$/m) || [])[1];
+  const cited = [...new Set([...body.matchAll(/\[([A-Z]{3}-\d+(?:, [A-Z]{3}-\d+)*)\]/g)].flatMap((m) => m[1].split(', ')))];
+  return { file, ...meta, title, body, cited, topics: (meta.topics || '').split(',').map((t) => t.trim()).filter(Boolean) };
+}
+
+export function loadGuides() {
+  if (!existsSync(join(ROOT, GUIDE_DIR))) return [];
+  return readdirSync(join(ROOT, GUIDE_DIR)).filter((f) => f.endsWith('.md')).sort().map(parseGuide).filter((g) => g.status === 'published');
+}
+
+// A small Markdown subset: ## and ### headings, paragraphs, - and 1. lists, **bold**, *italic*, [links](url).
+// Card IDs in [brackets] are dropped from the text; those cards are listed under the guide instead.
+function inline(t) {
+  return esc(t.replace(/ ?\[[A-Z]{3}-\d+(?:, [A-Z]{3}-\d+)*\]/g, ''))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => `<a href="${url}">${txt}</a>`)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\*(.+?)\*/g, '<i>$1</i>');
+}
+
+export function markdown(md) {
+  const out = [];
+  let list = null;
+  let para = [];
+  const flush = () => {
+    if (para.length) out.push(`<p>${inline(para.join(' '))}</p>`);
+    para = [];
+    if (list) out.push(`</${list}>`);
+    list = null;
+  };
+  for (const line of md.split('\n')) {
+    let m;
+    if (!line.trim()) { flush(); continue; }
+    if (/^# /.test(line)) { flush(); continue; } // the H1 comes from the page template
+    if ((m = line.match(/^(#{2,3}) (.+)$/))) { flush(); out.push(m[1] === '##' ? `<h2 class="h">${inline(m[2])}</h2>` : `<h3 class="h3">${inline(m[2])}</h3>`); continue; }
+    const li = line.match(/^(\d+\.|-) (.+)$/);
+    if (li) {
+      if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
+      const tag = li[1] === '-' ? 'ul' : 'ol';
+      if (list !== tag) { if (list) out.push(`</${list}>`); out.push(`<${tag} class="guide-list">`); list = tag; }
+      out.push(`<li>${inline(li[2])}</li>`);
+      continue;
+    }
+    if (list && /^\s+/.test(line)) { out[out.length - 1] = out[out.length - 1].replace(/<\/li>$/, ` ${inline(line.trim())}</li>`); continue; }
+    if (list) { out.push(`</${list}>`); list = null; }
+    para.push(line.trim());
+  }
+  flush();
+  return out.join('\n    ');
+}
+
+function guidePage(g, byId, modified) {
+  const path = `guides/${g.slug}/`;
+  const cards = g.cited.map((id) => byId.get(id)).filter(Boolean);
+  const sources = [...g.body.matchAll(/\(((?:Law|HMO) [^)]+)\)/g)].length;
+  const body = `
+  <p class="small guide-meta">Published ${esc(fmtDate(g.published))}${modified && modified !== g.published ? ` · updated ${esc(fmtDate(modified))}` : ''} · based on the ITTF <i>Laws of Table Tennis</i> (2023-24) and <i>Handbook for Match Officials</i> (17th edition)</p>
+  <article class="panel guide">
+    ${markdown(g.body)}
+  </article>
+  <section class="panel">
+    <h2 class="h">The questions behind this guide <span class="small">(${cards.length})</span></h2>
+    <p class="small">Every point above comes from these question cards, with the full explanation and clause.</p>
+    ${cards.map(cardHTML).join('')}
+  </section>
+${appCTA()}
+  <section class="panel related">
+    <h2 class="h">Related</h2>
+    <ul class="rel-list">${g.topics.map((t) => TOPIC_PAGES.find((p) => p.slug === t)).filter(Boolean).map((p) => `<li><a href="/rules/${p.slug}/">${esc(p.nav)}</a></li>`).join('')}<li><a href="/guides/">All guides</a></li><li><a href="/rules/">All table tennis rules by topic</a></li></ul>
+  </section>`;
+  const article = {
+    '@type': 'Article', '@id': SITE + path + '#article', headline: g.title, description: g.description, inLanguage: g.language || 'en-GB',
+    datePublished: g.published, ...(modified ? { dateModified: modified } : {}), url: SITE + path, image: SITE + `img/og/guide-${g.slug}.png`,
+    author: { '@id': SITE + '#organization' }, publisher: { '@id': SITE + '#organization' }, mainEntityOfPage: { '@id': SITE + path + '#webpage' },
+    isBasedOn: [{ '@type': 'CreativeWork', name: manifest.sources.Law }, { '@type': 'CreativeWork', name: manifest.sources.HMO }]
+  };
+  return {
+    path, n: cards.length, sources,
+    html: page({ path, title: g.title, desc: g.description, h1: g.title, modified: modified || g.published, crumbs: [['guides/', 'Guides'], [path, g.crumb || g.title]], body, image: `img/og/guide-${g.slug}.png`, ld: { extra: [article] } })
+  };
+}
+
+function guidesIndexPage(guides, modified) {
+  const path = 'guides/';
+  const body = `
+  <p class="page-lead">Short, plain-English guides to the table tennis rules. Every point comes from a question card in TT Umpire Study and cites its clause in the ITTF <i>Laws of Table Tennis</i> or the <i>Handbook for Match Officials</i>.</p>
+  <section class="panel">
+    <ul class="guide-index">
+      ${guides.map((g) => `<li><a href="/guides/${g.slug}/"><b>${esc(g.title)}</b></a><span class="small">${esc(g.description)}</span></li>`).join('\n      ')}
+    </ul>
+  </section>
+  <section class="panel related">
+    <h2 class="h">More</h2>
+    <ul class="rel-list"><li><a href="/rules/">All table tennis rules by topic</a></li><li><a href="/rules/in-numbers/">Table tennis rules in numbers</a></li><li><a href="/table-tennis-rules-quiz/">Rules quiz</a></li></ul>
+  </section>`;
+  return {
+    path, n: guides.length, noindex: guides.length < 1,
+    html: page({
+      path, title: `Table Tennis Rules Guides (${guides.length})`, modified,
+      desc: `${guides.length} plain-English guides to the table tennis rules: ${guides.map((g) => g.title.split(':')[0].toLowerCase()).join('; ')}.`.slice(0, 155),
+      h1: 'Table tennis rules guides', crumbs: [[path, 'Guides']], body, image: 'img/og/guides.png',
+      ld: { webpage: { '@type': ['WebPage', 'CollectionPage'], mainEntity: { '@type': 'ItemList', itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + `guides/${g.slug}/`, name: g.title })) } } }
+    })
+  };
+}
+
 // ---- Build -----------------------------------------------------------------------------------
 
 const CARD_SOURCES = ['data/cards', 'data/manifest.json'];
@@ -453,19 +573,23 @@ export function buildAll() {
     return { def, cards: list, n: list.length };
   });
   const cardsMod = lastChanged(CARD_SOURCES);
+  const guides = loadGuides();
+  const byId = new Map(cards.map((c) => [c.id, c]));
   const built = [
-    ...topicData.map((t) => topicPage(t.def, t.cards, cardsMod)),
+    ...topicData.map((t) => topicPage(t.def, t.cards, cardsMod, guides)),
+    ...guides.map((g) => guidePage(g, byId, lastChanged([`${GUIDE_DIR}/${g.file}`]))),
+    ...(guides.length ? [guidesIndexPage(guides, lastChanged([GUIDE_DIR]))] : []),
     quizPage(quizCards, cardsMod),
     umpirePage(lastChanged(['js/umpire.js'])),
     numbersPage(numbersData(cards), cardsMod),
     hubPage(topicData, quizCards.length, cardsMod)
   ];
-  const sources = (b) => (b.path.startsWith('become') ? ['js/umpire.js'] : CARD_SOURCES);
+  const sources = (b) => (b.path.startsWith('become') ? ['js/umpire.js'] : b.path.startsWith('guides/') ? [GUIDE_DIR, ...CARD_SOURCES] : CARD_SOURCES);
   const list = [
     { path: '', sources: ['index.html', 'data', 'js'] },
     ...built.filter((b) => !b.noindex).map((b) => ({ path: b.path, sources: sources(b) }))
   ];
-  return { built, list, images: [['rules', 'Table tennis rules, explained by topic'], ['in-numbers', 'Table tennis rules in numbers'], ['quiz', 'Table tennis rules quiz'], ['umpire', 'How to become a table tennis umpire'], ...TOPIC_PAGES.map((p) => [p.slug, p.h1])] };
+  return { built, list, images: [['rules', 'Table tennis rules, explained by topic'], ['in-numbers', 'Table tennis rules in numbers'], ...(guides.length ? [['guides', 'Table tennis rules guides']] : []), ...guides.map((g) => [`guide-${g.slug}`, g.title]), ['quiz', 'Table tennis rules quiz'], ['umpire', 'How to become a table tennis umpire'], ...TOPIC_PAGES.map((p) => [p.slug, p.h1])] };
 }
 
 // Every indexable page: path relative to the site root, and the source files it is built from.

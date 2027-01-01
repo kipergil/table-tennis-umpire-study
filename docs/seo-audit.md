@@ -200,3 +200,14 @@ Not verified here:
 - **Google Rich Results Test and the Schema.org validator:** they need a browser session with Google. JSON-LD parses in the crawl and follows the documented types; test one topic page, the quiz, the numbers page and the home page there.
 - **Who ranks now:** search result pages weren't readable from this environment.
 - **Real search volumes:** use Search Console after four weeks.
+
+## Guides published
+
+The three drafts moved from `docs/drafts/` to `content/guides/` and are built as `/guides/…` pages plus a `/guides/` index. I reworded three sentences that made claims without data ("most lost points at club level…", "settle most arguments…", "catches almost everyone out").
+
+Each guide page has:
+- `Article` markup with `datePublished`, `dateModified` and `inLanguage`;
+- a visible breadcrumb;
+- the cited question cards listed underneath, so the guide updates when they change.
+
+Topic pages link to their guides. Sitemap: 22 URLs. Crawl: 0 problems.

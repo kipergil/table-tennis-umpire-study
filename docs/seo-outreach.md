@@ -61,12 +61,6 @@ For clubs and leagues. It's also shown on `/rules/in-numbers/`:
 <a href="https://table-tennis-umpire-study.vercel.app/rules/"><img src="https://table-tennis-umpire-study.vercel.app/img/badge.svg" width="220" height="44" alt="Table tennis rules explained: TT Umpire Study"></a>
 ```
 
-## 6. Drafts waiting for you
+## 6. Guides
 
-Three guides are in `docs/drafts/`, written only from the cards, with every claim tied to a card ID and its ITTF clause:
-
-- `table-tennis-rules-for-beginners.md`
-- `doubles-serving-order-explained.md`
-- `legal-serve-checklist.md`
-
-Say which to publish, and I'll turn them into pages under `/guides/` that show the live questions beneath them.
+The three guides are published under `/guides/`: `/guides/table-tennis-rules-for-beginners/`, `/guides/doubles-serving-order/` and `/guides/legal-serve-checklist/`. Their source is `content/guides/*.md`. To add a guide, copy one, set `status: published`, tie every claim to a card ID in [brackets], then run `node scripts/build-seo.mjs --images`. A guide with any other `status` isn't built.

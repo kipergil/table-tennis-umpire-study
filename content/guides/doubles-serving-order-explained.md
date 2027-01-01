@@ -1,10 +1,12 @@
 ---
-status: draft (not published; for the owner to review)
+status: published
+published: 2027-01-01
+crumb: Doubles serving order
+slug: doubles-serving-order
+description: Table tennis doubles serving order in four steps: the diagonal serve, who serves to whom, the next game and the last game, with ITTF Laws clauses.
+topics: doubles, scoring
 language: en-GB
 target_queries: table tennis doubles serving order, ping pong doubles serving order, table tennis doubles rules serving, doubles serving rules, table tennis doubles rules alternate
-target_url: /guides/doubles-serving-order/ (suggested)
-links_to: /rules/doubles/, /rules/scoring/, the app's doubles serving-order trainer (/#trainer)
-live_items: show the doubles questions from /rules/doubles/ under the guide
 sources:
   - The Laws of Table Tennis, ITTF 2023-24 (issue of 22 July 2024): https://www.ittf.com/committees/umpires-referees/documents
   - ITTF Handbook for Match Officials, 17th edition (July 2023): https://www.ittf.com/committees/umpires-referees/documents
@@ -13,7 +15,7 @@ sources:
 
 # Table tennis doubles serving order, explained
 
-Doubles has one rule that catches almost everyone out: who serves to whom, and how that changes between games. Here it is in four steps, with pair A/B playing pair X/Y.
+The hardest part of doubles to remember is who serves to whom, and how that changes between games. Here it is in four steps, with pair A/B playing pair X/Y.
 
 ## 1. Serve diagonally, right to right
 
