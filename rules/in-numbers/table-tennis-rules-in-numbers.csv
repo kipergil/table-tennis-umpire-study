@@ -1,0 +1,22 @@
+id,topic,question,value,unit,clauses,url
+CON-001,Time-outs & intervals,For up to how many minutes may players practise at the table before the match?,2,minutes,HMO 13.2.2,https://table-tennis-umpire-study.vercel.app/rules/time-outs-and-intervals/#con-001
+CON-002,Time-outs & intervals,"How long may the interval between games last, at most?",1,minute,HMO 13.7.1,https://table-tennis-umpire-study.vercel.app/rules/time-outs-and-intervals/#con-002
+CON-107,Time-outs & intervals,"During intervals between games and time-outs, players must stay within how many metres of the playing area?",3,metres,HMO 13.6.1,https://table-tennis-umpire-study.vercel.app/rules/time-outs-and-intervals/#con-107
+CON-109,Time-outs & intervals,"A player is injured in an accident during the match. At most, how many minutes may the referee allow for recovery?",10,minutes,HMO 13.5.1–13.5.3,https://table-tennis-umpire-study.vercel.app/rules/time-outs-and-intervals/#con-109
+EQP-002,Equipment,How high above the floor is the playing surface?,76,cm,Law 2.1.1,https://table-tennis-umpire-study.vercel.app/rules/equipment/#eqp-002
+EQP-006,Equipment,How wide are the white side lines and end lines?,2,cm,Law 2.1.4,https://table-tennis-umpire-study.vercel.app/rules/equipment/#eqp-006
+EQP-008,Equipment,"How high is the top of the net above the playing surface, along its whole length?",15.25,cm,Law 2.2.3,https://table-tennis-umpire-study.vercel.app/rules/equipment/#eqp-008
+EQP-011,Equipment,What is the diameter of the ball?,40,mm,Law 2.3.1,https://table-tennis-umpire-study.vercel.app/rules/equipment/#eqp-011
+EQP-012,Equipment,How much does the ball weigh?,2.7,g,Law 2.3.2,https://table-tennis-umpire-study.vercel.app/rules/equipment/#eqp-012
+EQP-014,Equipment,"At least what percentage of the racket blade, by thickness, must be natural wood?",85,%,Law 2.4.2,https://table-tennis-umpire-study.vercel.app/rules/equipment/#eqp-014
+EQP-101,Equipment,"What is the maximum total thickness of ordinary pimpled rubber (pimples outwards), including adhesive?",2,mm,Law 2.4.3; Law 2.4.3.2,https://table-tennis-umpire-study.vercel.app/rules/equipment/#eqp-101
+EXP-102,Expedite system,The expedite system is not introduced in a game if at least how many points have been scored?,18,points,Law 2.15.2,https://table-tennis-umpire-study.vercel.app/rules/expedite-system/#exp-102
+EXP-201,Expedite system,"Under the expedite system, the receiver wins the point after how many correct returns in a rally?",13,returns,Law 2.15.4; HMO 15.1.2,https://table-tennis-umpire-study.vercel.app/rules/expedite-system/#exp-201
+GAM-006,"Game, match & order","In normal play, after how many points does service change?",2,points,Law 2.13.3,https://table-tennis-umpire-study.vercel.app/rules/scoring/#gam-006
+GAM-101,"Game, match & order","In the last possible game of a match, players change ends when the first player or pair reaches how many points?",5,points,Law 2.13.7; Law 2.13.6,https://table-tennis-umpire-study.vercel.app/rules/scoring/#gam-101
+GAM-210,"Game, match & order","In a doubles match between A/B and X/Y, how many different striking orders are possible?",2,orders,HMO 14.1.3,https://table-tennis-umpire-study.vercel.app/rules/scoring/#gam-210
+GAM-212,"Game, match & order",A match is the best of 7 games. How many games must a player win?,4,games,Law 2.12.1,https://table-tennis-umpire-study.vercel.app/rules/scoring/#gam-212
+PAR-210,Para table tennis,What is the maximum total height of a wheelchair player's cushion (one or two cushions)?,15,cm,HMO App F,https://table-tennis-umpire-study.vercel.app/rules/para-table-tennis/#par-210
+SIG-204,Calls & signals,"To help spectators at the ends of the hall, by up to how many degrees may the operator rotate the score indicator to each side?",45,degrees,HMO 19.5,https://table-tennis-umpire-study.vercel.app/rules/umpire-signals/#sig-204
+SIG-207,Calls & signals,"For an individual event, at least how many minutes before their session should umpires report to the referee?",30,minutes,HMO App D,https://table-tennis-umpire-study.vercel.app/rules/umpire-signals/#sig-207
+SRV-002,Service,"In service, at least how high must the ball rise after leaving the palm of the free hand?",16,cm,Law 2.6.2; HMO 10.3.2,https://table-tennis-umpire-study.vercel.app/rules/service/#srv-002

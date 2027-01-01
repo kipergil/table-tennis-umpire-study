@@ -65,3 +65,16 @@ test('every generated page is linked from at least two other pages', () => {
     assert.ok(from >= 2, `/${b.path} is linked from ${from} page(s)`);
   }
 });
+
+test('llms.txt and the numbers CSV match the card data (run node scripts/build-seo.mjs)', async () => {
+  const { llmsTxt, NUMBERS_CSV } = await import('../scripts/build-seo.mjs');
+  const { built } = buildAll();
+  assert.equal(read('llms.txt'), llmsTxt(built));
+  assert.equal(read(NUMBERS_CSV), built.find((b) => b.csv).csv);
+});
+
+test('the IndexNow key file is served and matches the script', async () => {
+  const src = read('scripts/indexnow.mjs');
+  const key = src.match(/KEY = '([0-9a-f]{32})'/)[1];
+  assert.equal(read(`${key}.txt`), key);
+});

@@ -129,7 +129,7 @@ const TOPIC_PAGES = [
 
 const FOOT_LINKS = () => [
   ['rules/', 'All rules'], ...TOPIC_PAGES.map((p) => [`rules/${p.slug}/`, p.nav]),
-  ['table-tennis-rules-quiz/', 'Rules quiz'], ['become-a-table-tennis-umpire/', 'Become an umpire']
+  ['rules/in-numbers/', 'Rules in numbers'], ['table-tennis-rules-quiz/', 'Rules quiz'], ['become-a-table-tennis-umpire/', 'Become an umpire']
 ];
 
 function page({ path, title, desc, h1, crumbs, body, ld, noindex, image, modified }) {
@@ -179,7 +179,7 @@ ${UMAMI}
 
 <header class="page-head">
   <a class="page-brand" href="/">TT Umpire <span>Study</span></a>
-  <a class="btn slim-btn" href="/#study">Open the app</a>
+  <a class="btn slim-btn" href="/#study">Open app</a>
 </header>
 
 <main class="shell page">
@@ -249,6 +249,7 @@ function hubPage(topicData, quizN, modified) {
   </section>
   <section class="panel">
     <h2 class="h">Test yourself</h2>
+    <p><a href="/rules/in-numbers/">Table tennis rules in numbers</a>: net height, ball size, toss height, time limits and the other key figures, each with its clause.</p>
     <p><a href="/table-tennis-rules-quiz/">Table tennis rules quiz</a>: ${quizN} true-or-false and “what is your decision?” questions in the style of an umpire exam.</p>
     <p><a href="/become-a-table-tennis-umpire/">How to become a table tennis umpire</a>: the five umpire levels and the steps to qualify.</p>
   </section>
@@ -345,9 +346,103 @@ ${appCTA('Start revising for Level 1')}
   };
 }
 
+// The linkable asset: every number-answer card as a table, with a CSV download and Dataset markup.
+export const NUMBERS_CSV = 'rules/in-numbers/table-tennis-rules-in-numbers.csv';
+const csvCell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+
+function numbersData(cards) {
+  const topicPath = (c) => {
+    const def = TOPIC_PAGES.find((p) => p.topic === c.topic);
+    return def ? `rules/${def.slug}/#${c.id.toLowerCase()}` : '';
+  };
+  return cards.filter((c) => c.format === 'number').sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))
+    .map((c) => ({ id: c.id, topic: (manifest.topics.find((t) => t.id === c.topic) || {}).name || c.topic, q: c.q, value: c.value, unit: c.unit || '', refs: c.refs || [], detail: c.detail, link: topicPath(c) }));
+}
+
+export function numbersCsv(rows) {
+  const head = ['id', 'topic', 'question', 'value', 'unit', 'clauses', 'url'];
+  return [head, ...rows.map((r) => [r.id, r.topic, r.q, r.value, r.unit, r.refs.join('; '), r.link ? SITE + r.link : ''])].map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
+}
+
+function numbersPage(rows, modified) {
+  const n = rows.length;
+  const path = 'rules/in-numbers/';
+  const body = `
+  <p class="page-lead">The ${n} numbers in the Laws of Table Tennis and the Handbook for Match Officials that TT Umpire Study asks about: the height of the net, the size and weight of the ball, how high the toss must go, how long breaks last and when the expedite system starts. Each figure links to its clause and to the full explanation.</p>
+  <section class="panel">
+    <h2 class="h">The numbers</h2>
+    <div class="num-table-wrap"><table class="num-table">
+      <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Clause</th></tr></thead>
+      <tbody>
+        ${rows.map((r) => `<tr id="${esc(r.id.toLowerCase())}"><td>${r.link ? `<a href="/${r.link}">${esc(r.q)}</a>` : esc(r.q)}</td><td class="num">${esc(String(r.value))}&nbsp;${esc(r.unit)}</td><td>${r.refs.map((x) => `<span class="ref">${esc(x)}</span>`).join(' ')}</td></tr>`).join('\n        ')}
+      </tbody>
+    </table></div>
+    <p><a class="btn ghost slim-btn" href="/${NUMBERS_CSV}" download>Download as CSV</a></p>
+  </section>
+  <section class="panel">
+    <h2 class="h">How this table is made</h2>
+    <p>Every row is a question card in TT Umpire Study whose answer is a number. Each answer was taken from the ITTF <i>Laws of Table Tennis</i> (2023-24, issue of 22 July 2024) or the ITTF <i>Handbook for Match Officials</i> (17th edition, July 2023), and the clause is shown next to it. The table is rebuilt from the cards whenever they change${modified ? `; it was last updated on ${fmtDate(modified)}` : ''}.</p>
+    <h3 class="h3">Using or citing it</h3>
+    <p>You're welcome to link to this page or use the figures, for example in a club handbook, a coaching session or an article. Please link to <a href="${SITE}${path}">${SITE}${path}</a>. For anything official, check the current ITTF documents, which are on the <a href="https://www.ittf.com/committees/umpires-referees/documents" rel="noopener">ITTF Umpires and Referees documents page</a>.</p>
+    <h3 class="h3">A badge for your club website</h3>
+    <p><img src="/img/badge.svg" width="220" height="44" alt="Table tennis rules explained: TT Umpire Study"></p>
+    <p class="small">Copy this HTML to show the badge, linking your members to the rules:</p>
+    <pre class="snippet"><code>${esc(BADGE_SNIPPET)}</code></pre>
+  </section>
+${appCTA('Learn them with flashcards')}`;
+  const dataset = {
+    '@type': 'Dataset', '@id': SITE + path + '#dataset', name: 'Table tennis rules in numbers', url: SITE + path,
+    description: `${n} numerical values from the ITTF Laws of Table Tennis (2023-24) and the ITTF Handbook for Match Officials (17th edition): net height, ball size, toss height, time limits and more, each with its clause.`,
+    inLanguage: 'en-GB', isAccessibleForFree: true, creator: { '@id': SITE + '#organization' }, publisher: { '@id': SITE + '#organization' },
+    keywords: ['table tennis rules', 'table tennis measurements', 'ITTF Laws of Table Tennis', 'umpire'],
+    isBasedOn: [{ '@type': 'CreativeWork', name: manifest.sources.Law }, { '@type': 'CreativeWork', name: manifest.sources.HMO }],
+    variableMeasured: rows.map((r) => r.q),
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + NUMBERS_CSV }],
+    ...(modified ? { dateModified: modified } : {})
+  };
+  return {
+    path, n, noindex: n < MIN_CARDS, csv: numbersCsv(rows),
+    html: page({
+      path, title: `Table Tennis Rules in Numbers: ${n} Key Measurements`, modified,
+      desc: `Net height, ball size and weight, toss height, time-outs and the expedite count: ${n} numbers from the table tennis rules, with ITTF clauses and a CSV.`,
+      h1: 'Table tennis rules in numbers', crumbs: [['rules/', 'Rules'], [path, 'In numbers']], body, image: 'img/og/in-numbers.png',
+      ld: { extra: [dataset] }
+    })
+  };
+}
+
 // ---- Build -----------------------------------------------------------------------------------
 
 const CARD_SOURCES = ['data/cards', 'data/manifest.json'];
+export const BADGE_SNIPPET = `<a href="${SITE}rules/"><img src="${SITE}img/badge.svg" width="220" height="44" alt="Table tennis rules explained: TT Umpire Study"></a>`;
+
+// llms.txt (llmstxt.org): a plain summary and page list for AI assistants, built from the same data.
+export function llmsTxt(built) {
+  const get = (b, re) => ((b.html.match(re) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  const line = (b) => `- [${get(b, /<h1 class="page-h1">([^<]*)</)}](${SITE}${b.path}): ${get(b, /<meta name="description" content="([^"]*)"/)}`;
+  const idx = built.filter((b) => !b.noindex);
+  const topics = idx.filter((b) => /^rules\/[^/]+\/$/.test(b.path) && b.path !== 'rules/in-numbers/');
+  const rest = idx.filter((b) => !topics.includes(b));
+  return `# ${BRAND}
+
+> A free study app for the table tennis rules: spaced-repetition flashcards, practice tests and a doubles serving-order trainer, based on the ITTF Laws of Table Tennis (2023-24) and the ITTF Handbook for Match Officials (17th edition). For umpires working towards a qualification and for club, league and casual players. No account, no adverts, works offline.
+
+Every answer on these pages cites its clause in the ITTF Laws of Table Tennis ("Law") or the Handbook for Match Officials ("HMO"). For anything official, check the current ITTF documents: https://www.ittf.com/committees/umpires-referees/documents
+
+## Rules by topic
+
+${topics.map(line).join('\n')}
+
+## Overview, quiz and data
+
+${rest.map(line).join('\n')}
+- [Rules in numbers as CSV](${SITE}${NUMBERS_CSV}): the same figures as a CSV file.
+
+## The app
+
+- [TT Umpire Study app](${SITE}): daily practice, tests, the doubles serving-order trainer and progress stats (runs in the browser).
+`;
+}
 
 export function buildAll() {
   const cards = loadCards();
@@ -362,6 +457,7 @@ export function buildAll() {
     ...topicData.map((t) => topicPage(t.def, t.cards, cardsMod)),
     quizPage(quizCards, cardsMod),
     umpirePage(lastChanged(['js/umpire.js'])),
+    numbersPage(numbersData(cards), cardsMod),
     hubPage(topicData, quizCards.length, cardsMod)
   ];
   const sources = (b) => (b.path.startsWith('become') ? ['js/umpire.js'] : CARD_SOURCES);
@@ -369,7 +465,7 @@ export function buildAll() {
     { path: '', sources: ['index.html', 'data', 'js'] },
     ...built.filter((b) => !b.noindex).map((b) => ({ path: b.path, sources: sources(b) }))
   ];
-  return { built, list, images: [['rules', 'Table tennis rules, explained by topic'], ['quiz', 'Table tennis rules quiz'], ['umpire', 'How to become a table tennis umpire'], ...TOPIC_PAGES.map((p) => [p.slug, p.h1])] };
+  return { built, list, images: [['rules', 'Table tennis rules, explained by topic'], ['in-numbers', 'Table tennis rules in numbers'], ['quiz', 'Table tennis rules quiz'], ['umpire', 'How to become a table tennis umpire'], ...TOPIC_PAGES.map((p) => [p.slug, p.h1])] };
 }
 
 // Every indexable page: path relative to the site root, and the source files it is built from.
@@ -405,6 +501,8 @@ export async function build({ withImages = false } = {}) {
     mkdirSync(join(ROOT, b.path), { recursive: true });
     writeFileSync(join(ROOT, b.path, 'index.html'), b.html);
   }
+  for (const b of built) if (b.csv) writeFileSync(join(ROOT, NUMBERS_CSV), b.csv);
+  writeFileSync(join(ROOT, 'llms.txt'), llmsTxt(built));
   writeFileSync(join(ROOT, 'sitemap.xml'), sitemapXml(list));
   if (withImages) await images(imgs);
   return { pages: built.length, indexable: list.length, missingImages: imgs.filter(([s]) => !existsSync(join(ROOT, `img/og/${s}.png`))).map(([s]) => s) };
