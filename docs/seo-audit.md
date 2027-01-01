@@ -173,3 +173,30 @@ What changed:
 | Crawl problems | 4 | 0 |
 | Words in server HTML (all pages) | 103 | 43,383 |
 | Largest page | 3 KB | 55 KB |
+
+## Live verification (1 January 2027, after all phases deployed)
+
+| Check | Before (Phase 0) | After (live) |
+|---|---|---|
+| Indexable URLs in the sitemap | 0 (no sitemap; 1 URL) | 18 |
+| Crawl problems (`scripts/seo_crawl.py`) | 4 | 0 |
+| Title or description over the limit | 1 | 0 |
+| Pages without exactly one H1 in server HTML | 1 | 0 |
+| JSON-LD blocks that don't parse | — | 0 |
+| LCP, home (throttled phone) | 2.2 s | 0.5 s |
+| CLS, home | 0.243 | 0 |
+| LCP / CLS, `/rules/` | — | 0.6 s / 0 |
+| LCP / CLS / TBT, `/rules/service/` | — | 0.6 s / 0 / 145 ms |
+| Transfer, home / topic page | 143 KB / — | 144 KB / 22 KB |
+| IndexNow submission | — | 18 URLs accepted (HTTP 202) |
+
+Also checked on the live site:
+- `/rules/service` redirects with a 308 to `/rules/service/`.
+- `llms.txt`, the IndexNow key, the CSV and the badge are served.
+- `docs/`, `scripts/` and `tests/` return 404.
+- The app still starts a session, and "Open app" on a rules page opens Practice.
+
+Not verified here:
+- **Google Rich Results Test and the Schema.org validator:** they need a browser session with Google. JSON-LD parses in the crawl and follows the documented types; test one topic page, the quiz, the numbers page and the home page there.
+- **Who ranks now:** search result pages weren't readable from this environment.
+- **Real search volumes:** use Search Console after four weeks.
