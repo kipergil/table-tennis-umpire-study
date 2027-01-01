@@ -96,3 +96,25 @@ Left out as off-topic: `table tennis scoring app / board / website` (the owner's
 - **Phase 2**: static, crawlable pages generated from the card data for clusters 1–12 (topic pages with real questions, answers and clause references, an FAQ built from the cards, `ItemList`, `BreadcrumbList` and `FAQPage` markup, and links into the app). Thin pages get `noindex`.
 - **Phase 3**: guide drafts in `docs/drafts/` and one linkable asset built from the data.
 - **Phase 4**: `docs/seo-outreach.md`, a badge, IndexNow and `llms.txt`.
+
+## Phase 1: technical and on-page fixes
+
+What changed:
+
+- **Title:** "Table Tennis Rules Quiz & Flashcards | TT Umpire Study" (54 chars, keyword first).
+- **Description:** 154 chars (was 209).
+- **Canonical**, Open Graph and Twitter card tags, and a 1200×630 share image (`img/og.png`, source in `scripts/og-image.html`).
+- **JSON-LD:** `WebSite` (with `alternateName`), `Organization` (logo, `sameAs` GitHub and Ko-fi) and `WebApplication` (free, educational, audiences), so results show "TT Umpire Study" rather than "Vercel" as the site name.
+- **Server-side H1 and intro text** in `index.html`, so crawlers that don't run JavaScript see what the page is about. The app replaces it when it starts, so there's still one H1.
+- **`robots.txt`** and **`sitemap.xml`**. `scripts/build-seo.mjs` builds the sitemap, with `lastmod` from git history. `tests/seo.test.mjs` checks the metadata limits, JSON-LD and that the sitemap matches the pages.
+- **CLS fix:** `<main>` reserves the screen height, so the footer no longer jumps, and the web fonts use `font-display: optional`, so headings don't change size after painting.
+- **`.vercelignore`** keeps `docs/`, `scripts/`, `tests/` and `tools/` off the live site. `mockups/plan-and-mockups.html` stays online but is now `noindex`.
+- **Primary domain:** `table-tennis-umpire-study.vercel.app` is the only production domain. Vercel already sends `X-Robots-Tag: noindex` on preview and branch deployment URLs.
+
+| Check | Before | After (local build) |
+|---|---|---|
+| Crawl problems | 4 | 0 |
+| Server-side H1 | 0 | 1 |
+| Words in server HTML | 103 | 176 |
+| JSON-LD types | none | WebSite, Organization, WebApplication |
+| CLS (throttled phone) | 0.243 | 0 |
