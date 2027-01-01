@@ -50,3 +50,13 @@
   .num-table td { display: block; padding: 0; border: 0; }
   .num-table td:last-child { grid-column: 1 / -1; }
 }
+.guide p, .guide .guide-list { margin: 0 0 12px; font-size: 1.02rem; line-height: 1.55; }
+.guide .h { margin-top: 18px; }
+.guide .h:first-child { margin-top: 0; }
+.guide-list { padding-left: 1.3em; }
+.guide-list li { margin-bottom: 8px; }
+.guide a, .guide-index a { color: var(--link); }
+.guide-meta { margin: 0; }
+.guide-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.guide-index li { display: flex; flex-direction: column; gap: 2px; }
+.guide-index a { display: inline-block; padding: 6px 0 2px; font-size: 1.05rem; }

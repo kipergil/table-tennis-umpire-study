@@ -22,6 +22,10 @@ Every answer on these pages cites its clause in the ITTF Laws of Table Tennis ("
 
 ## Overview, quiz and data
 
+- [Table tennis doubles serving order, explained](https://table-tennis-umpire-study.vercel.app/guides/doubles-serving-order/): Table tennis doubles serving order in four steps: the diagonal serve, who serves to whom, the next game and the last game, with ITTF Laws clauses.
+- [Is my serve legal? A six-point checklist](https://table-tennis-umpire-study.vercel.app/guides/legal-serve-checklist/): Is your table tennis serve legal? A six-point checklist: open palm, 16 cm toss, no spin, behind the end line, never hidden, with ITTF clauses.
+- [Table tennis rules for beginners: the 10 you need to know](https://table-tennis-umpire-study.vercel.app/guides/table-tennis-rules-for-beginners/): Table tennis rules for beginners: 10 rules on scoring, serving and the rally that every player should know, each with its ITTF Laws clause.
+- [Table tennis rules guides](https://table-tennis-umpire-study.vercel.app/guides/): 3 plain-English guides to the table tennis rules: table tennis doubles serving order, explained; is my serve legal? a six-point checklist; table tennis rul
 - [Table tennis rules quiz](https://table-tennis-umpire-study.vercel.app/table-tennis-rules-quiz/): 72 table tennis rules quiz questions with answers: 47 true or false and 25 umpire decisions, in the style of a Level 1 umpire exam.
 - [How to become a table tennis umpire](https://table-tennis-umpire-study.vercel.app/become-a-table-tennis-umpire/): The five table tennis umpire levels, from Level 1 Basic Umpire to the ITTF Gold Badge: what each involves, how to qualify and official course links.
 - [Table tennis rules in numbers](https://table-tennis-umpire-study.vercel.app/rules/in-numbers/): Net height, ball size and weight, toss height, time-outs and the expedite count: 21 numbers from the table tennis rules, with ITTF clauses and a CSV.

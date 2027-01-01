@@ -1,10 +1,12 @@
 ---
-status: draft (not published; for the owner to review)
+status: published
+published: 2027-01-01
+crumb: Rules for beginners
+slug: table-tennis-rules-for-beginners
+description: Table tennis rules for beginners: 10 rules on scoring, serving and the rally that every player should know, each with its ITTF Laws clause.
+topics: scoring, service, let-net-and-edge
 language: en-GB
 target_queries: table tennis rules for beginners, basic table tennis rules, 10 rules of table tennis, simple table tennis rules, ping pong rules for beginners
-target_url: /guides/table-tennis-rules-for-beginners/ (suggested)
-links_to: /rules/, /rules/service/, /rules/let-net-and-edge/, /rules/scoring/, /rules/doubles/
-live_items: show the Basic questions from /rules/scoring/ and /rules/service/ under the guide, so it stays in step with the cards
 sources:
   - The Laws of Table Tennis, ITTF 2023-24 (issue of 22 July 2024), in the ITTF Handbook: https://www.ittf.com/committees/umpires-referees/documents
   - ITTF Handbook for Match Officials, 17th edition (July 2023): https://www.ittf.com/committees/umpires-referees/documents
@@ -13,7 +15,7 @@ sources:
 
 # Table tennis rules for beginners: the 10 you need to know
 
-You don't need to read the whole rulebook to play a fair game. These ten rules settle most arguments at the club. Each one gives its clause in the ITTF *Laws of Table Tennis*, so you can check it.
+You don't need to read the whole rulebook to play a fair game. These ten rules cover scoring, serving and the rally. Each one gives its clause in the ITTF *Laws of Table Tennis*, so you can check it.
 
 ## Scoring
 
